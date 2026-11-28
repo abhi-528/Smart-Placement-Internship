@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPI.com | Smart Placement Portal</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1a1f2e;--muted:#5b6478;--line:#e3e7f0;--accent:#2f5bea;--accent-soft:#e8eeff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--text:#e8ebf4;--muted:#9aa3b8;--line:#2c3348;--accent:#6f93ff;--accent-soft:#232b47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--text:#e8ebf4;--muted:#9aa3b8;--line:#2c3348;--accent:#6f93ff;--accent-soft:#232b47;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:24px;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.companies{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.co{flex:0 0 auto;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 18px 8px 8px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+.logo{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;flex:0 0 auto}
+.co.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:12px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 14px}
+label{font-weight:600;display:block;margin-bottom:8px}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:18px}
+.tab{background:none;border:none;border-bottom:3px solid transparent;padding:10px 14px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
+.tab.active{color:var(--accent);border-color:var(--accent)}
+.panel{padding-top:16px;line-height:1.6}
+.big{font-size:30px;font-weight:700;color:var(--accent)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-weight:600}
+tr.sel td{background:var(--accent-soft)}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;border-radius:12px;margin-bottom:14px;font-size:14px;font-weight:600}
+.banner.open{background:#e3f6ea;color:#14663a}
+.banner.expired{background:#fde8e8;color:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .banner.open{background:#14301f;color:#7be0a4}:root:not([data-theme="light"]) .banner.expired{background:#3a1a1a;color:#ff9b93}}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.open{background:#e3f6ea;color:#14663a}
+.pill.expired{background:#fde8e8;color:#b42318}
+.apply{border:none;cursor:pointer;font-family:inherit}
+.apply.done{background:transparent;color:#14663a!important;border:1px solid #14663a}
+.overlay{position:fixed;inset:0;background:rgba(10,14,25,.6);display:flex;align-items:flex-start;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto;z-index:50}
+.overlay[hidden]{display:none}
+.ds{background:var(--card);color:var(--text);width:100%;max-width:720px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.ds-bar{display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--line)}
+.ds-url{flex:1;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.demo-tag{font-size:11px;background:#fff4e0;color:#9a5b00;padding:3px 10px;border-radius:999px;font-weight:800;white-space:nowrap}
+.ds-btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.ds-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ds-body{padding:16px 20px 20px}
+.ds-role{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.ds-role.sel{border-color:var(--accent);background:var(--accent-soft)}
+.ds label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}
+.ds input,.ds select{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px}
+.dim{opacity:.55}
+.notify{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.notify.on{background:#14663a;border-color:#14663a;color:#fff}
+.reo{font-size:12px;color:var(--muted);margin-left:6px}
+.apply{display:inline-block;background:#14663a;color:#fff!important;text-decoration:none;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+.apply:hover{filter:brightness(1.15)}
+.modes{display:flex;gap:8px;margin-bottom:14px}
+.mode{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-weight:700;cursor:pointer}
+.mode.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.logo.svg{background:#fff;border:1px solid var(--line);width:36px;height:36px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.flt{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px;font-weight:600;cursor:pointer}
+.flt.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.banner.gap{background:#e6f0ff;color:#1d4ed8}
+.banner.neutral{background:var(--accent-soft);color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .banner.gap{background:#1b2a52;color:#9db8ff}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
+.chip.extra{background:#fff4e0;color:#9a5b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.extra{background:#3a2b10;color:#ffc46b}}
+.sk-h{font-size:14px;font-weight:700;color:var(--muted);margin:14px 0 0}
+.sk-h:first-child{margin-top:0}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pk>div{border:1px solid var(--line);border-radius:14px;padding:16px}
+.pk .lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pk .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pk .row:last-child{border-bottom:none}
+.pk .row span:first-child{color:var(--muted)}
+.pk .row span:last-child{font-weight:600;text-align:right}
+.auth{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 14px 24px;overflow-y:auto}
+.auth[hidden]{display:none}
+.auth-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:4vh}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.bmark{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.bt{font-size:22px;font-weight:800}.bs{font-size:13px;color:var(--muted)}
+.at{font-size:18px;margin:6px 0 2px}
+.auth input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+.auth label{font-size:13px;margin:10px 0 4px}
+.shw{display:flex!important;align-items:center;gap:8px;font-weight:500!important}
+.aerr{color:#b42318;font-size:13px;min-height:20px;margin:6px 0}
+.abig{width:100%;padding:12px!important;font-size:15px!important;border-radius:12px!important;background:var(--accent)!important}
+body.locked .wrap{display:none}
+.ubar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:14px}
+
+:root{--bg:#f3f4fb;--card:#fff;--text:#1b1d36;--muted:#5d6180;--line:#e2e4f3;--accent:#1b57d6;--accent-soft:#efecff;--teal:#2f86f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#181b33;--text:#eceefc;--muted:#a0a5c8;--line:#2a2e52;--accent:#5aa2ff;--accent-soft:#16305c;--teal:#7cc4ff}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#181b33;--text:#eceefc;--muted:#a0a5c8;--line:#2a2e52;--accent:#5aa2ff;--accent-soft:#16305c;--teal:#7cc4ff}
+body{background:radial-gradient(1200px 380px at 50% -120px,var(--accent-soft),transparent),var(--bg)}
+.hdr{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.wm{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1}.wm b{color:var(--text)}.wm i{font-style:normal;color:var(--teal)}
+.tag{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px}
+.lg{flex:0 0 auto;border-radius:13px}
+.card{box-shadow:0 6px 24px rgba(20,70,160,.08)}
+.apply,.apply:not(.done){background:linear-gradient(135deg,var(--accent),var(--teal))}
+.apply.done{background:transparent}
+.mode.active,.co.active,.flt.active{background:linear-gradient(135deg,var(--accent),var(--teal));border-color:transparent;color:#fff}
+.tab.active{color:var(--accent);border-color:var(--teal)}
+.big{color:var(--accent)}
+.auth{background:radial-gradient(900px 400px at 50% -80px,var(--accent-soft),transparent),var(--bg)}
+.auth-card{border-top:4px solid var(--accent);box-shadow:0 10px 30px rgba(20,70,160,.12)}
+.auth.admin .auth-card{border-top-color:var(--teal)}
+.abig{background:linear-gradient(135deg,var(--accent),var(--teal))!important}
+.auth a{color:var(--accent);font-weight:700}
+.nav{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+.nav a{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+.nav a.on{background:linear-gradient(135deg,var(--accent),var(--teal));color:#fff;border-color:transparent}
+body.plc-view .wrap>*:not(#userBar):not(#navBar):not(#plc):not(.hdr){display:none!important}
+#plc[hidden]{display:none}
+.pl-hero{background:linear-gradient(135deg,var(--accent),var(--teal));color:#fff;border-radius:18px;padding:20px;margin-bottom:14px}
+.pl-hero h2{margin:0 0 4px;font-size:22px}.pl-hero p{margin:0 0 14px;opacity:.92;font-size:14px}
+.pl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.pl-stats div{background:rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12px}.pl-stats b{display:block;font-size:20px}
+.pl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.pl-bar input{flex:1 1 180px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.pl-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(20,70,160,.08);display:flex;flex-direction:column;gap:10px}
+.pl-top{display:flex;gap:10px;align-items:center}
+.pl-av{width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pl-nm{font-weight:800}.pl-id{font-size:12px;color:var(--muted)}
+.pl-sal{margin-left:auto;font-weight:800;font-size:20px;color:var(--accent);text-align:right}.pl-sal small{font-size:11px;color:var(--muted)}
+.pl-chip{color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pl-m{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11px;color:var(--muted)}.pl-m span{background:var(--accent-soft);border-radius:10px;padding:6px 2px}.pl-m b{display:block;font-size:15px;color:var(--text)}
+.pl-card details{font-size:13px}.pl-card summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.pl-g{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--teal);margin:10px 0 4px}
+.pl-kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.pl-kv div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed var(--line);padding:2px 0}.pl-kv span{color:var(--muted)}
+.pl-role{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--accent-soft);border-radius:10px;padding:8px 10px;font-size:13px}.pl-role span{color:var(--muted);font-weight:600}
+body.is-admin #panel>.banner.open,body.is-admin #panel>.banner.expired,body.is-admin #myApps{display:none!important}
+body.is-admin #all th:nth-last-child(-n+2),body.is-admin #all td:nth-last-child(-n+2){display:none}
+body.is-admin .dim{opacity:1!important}
+.nav a#navCd{display:none}body.is-admin .nav a#navCd{display:inline-block}
+body.cd-view .wrap>*:not(#userBar):not(#navBar):not(#cdp):not(.hdr){display:none!important}
+#cdp[hidden]{display:none}
+.pl-tbl td,.pl-tbl th{white-space:nowrap;font-size:12px;padding:6px 10px}
+.pl-ref{margin-top:18px}.pl-ri{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+#refBox textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
+
+:root{--bg:#f4f8ff;--card:#ffffff;--text:#0f2447;--muted:#5a6f94;--line:#dbe6f8;--accent:#1b57d6;--accent-soft:#e8f1ff;--teal:#2f86f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1730;--card:#112342;--text:#eaf2ff;--muted:#9db4d8;--line:#223a63;--accent:#5aa2ff;--accent-soft:#16305c;--teal:#7cc4ff}}
+:root[data-theme="dark"]{--bg:#0a1730;--card:#112342;--text:#eaf2ff;--muted:#9db4d8;--line:#223a63;--accent:#5aa2ff;--accent-soft:#16305c;--teal:#7cc4ff}
+body{background:linear-gradient(180deg,var(--accent-soft) 0,var(--bg) 300px)}
+.ubar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 4px 16px rgba(20,70,160,.08)}
+.nav a{border-color:var(--line);color:var(--accent)}
+.nav a.on{color:#fff}
+.card,.pl-card,.pl-ri{border-color:var(--line)}
+.pl-hero{background:linear-gradient(135deg,#1b57d6,#3b9bff)}
+.pl-hero,.pl-hero h2,.pl-hero p,.pl-stats div{color:#fff}
+.apply:not(.done),.abig{background:linear-gradient(135deg,#1b57d6,#2f86f0)!important;color:#fff!important}
+.auth{padding:calc(28px + env(safe-area-inset-top,0px)) 16px 32px;background:radial-gradient(920px 420px at 50% -90px,var(--accent-soft),transparent),var(--bg)}
+.auth.admin{background:radial-gradient(920px 420px at 50% -90px,rgba(11,58,158,.24),transparent),var(--bg)}
+.auth-wrap{width:100%;max-width:860px;margin:2vh auto 0}
+.auth-switch{display:flex;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;width:fit-content;margin:0 auto 18px;box-shadow:0 6px 20px rgba(20,70,160,.08)}
+.auth-sw-btn{border:none;background:transparent;color:var(--muted);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+.auth-sw-btn.active{background:linear-gradient(135deg,#1b57d6,#2f86f0);color:#fff}
+.auth-sw-btn.admin-btn.active{background:linear-gradient(135deg,#0b1f44,#0b3a9e);color:#fff}
+.auth-shell{display:grid;grid-template-columns:1fr 1.08fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 16px 42px rgba(15,36,71,.12)}
+.auth-shell[hidden]{display:none}
+.auth-aside{padding:28px 26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.student-aside{background:linear-gradient(155deg,#1b57d6 0%,#2f86f0 100%)}
+.admin-aside{background:linear-gradient(155deg,#09142b 0%,#0f2b63 60%,#13408f 100%)}
+.auth-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(4px)}
+.auth-aside h2{margin:14px 0 8px;font-size:24px;line-height:1.25;color:#fff}
+.auth-aside p{margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.88)}
+.auth-perks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;font-size:13px;color:rgba(255,255,255,.94)}
+.auth-perks li{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.auth-foot-note{font-size:12px;color:rgba(255,255,255,.78);border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.auth-main{padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin:10px 0 14px}
+.auth-tab{border:none;background:transparent;color:var(--muted);padding:9px 10px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.auth-tab.active{background:var(--card);color:var(--accent);box-shadow:0 2px 8px rgba(15,36,71,.08)}
+.admin-shell{border-top:4px solid #0b3a9e}
+.student-shell{border-top:4px solid #1b57d6}
+.abig.admin-submit{background:linear-gradient(135deg,#0b1f44,#0b3a9e)!important;color:#fff!important}
+.admin-tag{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e8f1ff;color:#0b3a9e;margin-bottom:8px}
+:root[data-theme="dark"] .admin-tag{background:#16305c;color:#9db8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .admin-tag{background:#16305c;color:#9db8ff}}
+.auth-alt{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+.auth-alt button{background:none;border:none;padding:0;color:var(--accent);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline}
+@media (max-width:740px){.auth-shell{grid-template-columns:1fr}.auth-aside{padding:20px}.auth-main{padding:22px 18px}}
+.wm i{color:#2f86f0}
+
+.pl-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px}
+.pl-filters select,.pl-filters input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+.pl-list td{vertical-align:top}
+</style>
+</head>
+<body class="locked">
+<div id="auth" class="auth">
+  <div class="auth-wrap">
+    <div class="auth-switch" role="tablist" aria-label="Choose login portal">
+      <button type="button" class="auth-sw-btn active" id="goStudentLogin" data-auth-portal="student" role="tab" aria-selected="true">🎓 Student Login</button>
+      <button type="button" class="auth-sw-btn admin-btn" id="goAdminLogin" data-auth-portal="admin" role="tab" aria-selected="false">🛡️ Admin Login</button>
+    </div>
+
+    <section id="studentLoginPane" class="auth-shell student-shell" aria-label="Student portal login">
+      <div class="auth-aside student-aside">
+        <div>
+          <div class="brand" style="margin-bottom:18px">
+            <svg class="lg" viewBox="0 0 48 48" width="44" height="44" role="img" aria-label="SPI.com logo"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg2)" stroke="rgba(255,255,255,.35)"/><text x="19" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" fill="#fff">S</text><path d="M37 21v-9m-4 4l4-4 4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><div class="wm" style="font-size:25px;color:#fff"><b style="color:#fff">SPI</b><i style="color:#cfe3ff">.com</i></div><div class="bs" style="color:rgba(255,255,255,.85)">Smart Placement &amp; Internship Portal</div></div>
+          </div>
+          <span class="auth-badge">🎓 Student &amp; Graduate Portal</span>
+          <h2>Your 2026 placement &amp; internship hub</h2>
+          <p>Explore hiring roles across MNCs, product firms, and career-gap-friendly startups.</p>
+          <ul class="auth-perks">
+            <li><span>✓</span><span>Compare full-time packages, internship stipends, bonds &amp; eligibility</span></li>
+            <li><span>✓</span><span>Apply to open drives and track your live application status</span></li>
+            <li><span>✓</span><span>View verified 2026 placement records across companies &amp; streams</span></li>
+          </ul>
+        </div>
+        <div class="auth-foot-note">New student? Switch to <b>Create account</b> on the right to register in seconds.</div>
+      </div>
+      <div class="auth-main">
+        <div id="studentFormBox"></div>
+        <div class="auth-alt">Placement staff or administrator? <button type="button" data-auth-portal="admin">Open Admin Login →</button></div>
+      </div>
+    </section>
+
+    <section id="adminLoginPane" class="auth-shell admin-shell" aria-label="Admin console login" hidden>
+      <div class="auth-aside admin-aside">
+        <div>
+          <div class="brand" style="margin-bottom:18px">
+            <svg class="lg" viewBox="0 0 48 48" width="44" height="44" role="img" aria-label="SPI.com Admin logo"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".08"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg3)" stroke="rgba(255,255,255,.3)"/><text x="19" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" fill="#fff">S</text><path d="M37 21v-9m-4 4l4-4 4 4" stroke="#7cc4ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><div class="wm" style="font-size:25px;color:#fff"><b style="color:#fff">SPI</b><i style="color:#7cc4ff">.com</i></div><div class="bs" style="color:rgba(255,255,255,.8)">Placement Cell Admin Console</div></div>
+          </div>
+          <span class="auth-badge">🛡️ Authorised Staff Only</span>
+          <h2>Placement &amp; Candidate Control Center</h2>
+          <p>Restricted access for Placement Officers and Super Admins managing campus drives.</p>
+          <ul class="auth-perks">
+            <li><span>🔐</span><span>Add or update company roles, packages &amp; bond terms</span></li>
+            <li><span>📋</span><span>Review candidate applications &amp; update interview statuses</span></li>
+            <li><span>🤝</span><span>Manage 2026 placement records &amp; alumni candidate referrals</span></li>
+          </ul>
+        </div>
+        <div class="auth-foot-note">Security policy: 5 consecutive failed sign-in attempts trigger a 30-second lockout.</div>
+      </div>
+      <div class="auth-main">
+        <div id="adminFormBox">
+          <span class="admin-tag">🛡️ Staff Authentication</span>
+          <h2 class="at">Admin Console Sign In</h2>
+          <p class="meta">Enter your authorised placement staff credentials.</p>
+          <label for="admUser">Admin username</label>
+          <input id="admUser" autocomplete="username" placeholder="admin username">
+          <label for="admPass">Password</label>
+          <input id="admPass" type="password" autocomplete="current-password" placeholder="Enter admin password">
+          <label class="shw"><input type="checkbox" id="admShow"> Show password</label>
+          <div id="admErr" class="aerr"></div>
+          <button type="button" class="apply abig admin-submit" id="admSubmit">Sign in to Admin Console</button>
+        </div>
+        <div class="auth-alt">Looking for student jobs &amp; internships? <button type="button" data-auth-portal="student">← Back to Student Login</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="adminBox" class="overlay" hidden><div class="ds" style="max-width:900px" id="adminIn"></div></div>
+
+<div class="wrap">
+  <div id="userBar" class="ubar"></div>
+  <nav id="navBar" class="nav"><a href="#home" class="on">🏢 Companies &amp; Roles</a><a href="#placements">🎓 Placements 2026 &amp; Referrals</a><a href="#candidates" id="navCd">👥 Candidates</a></nav>
+  <div id="plc" hidden></div>
+  <div id="cdp" hidden></div>
+  <div class="hdr"><svg class="lg" viewBox="0 0 48 48" width="44" height="44" role="img" aria-label="SPI.com logo"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b57d6"/><stop offset="1" stop-color="#2f86f0"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg1)"/><text x="19" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" fill="#fff">S</text><path d="M37 21v-9m-4 4l4-4 4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1 class="wm"><b>SPI</b><i>.com</i></h1><div class="tag">Smart Placement &amp; Internship Portal</div></div></div>
+  <p class="sub" id="sub">Pick a company, then a role, to see its job description, package and bond terms.</p>
+
+  <div style="text-align:right;margin-bottom:8px"><button class="ds-btn" data-mine="1" id="myApps">📄 My applications (0)</button></div>
+  <div class="modes" id="modes"><button class="mode active" data-m="placement">💼 Full Time</button><button class="mode" data-m="internship">🎓 Internships</button><button class="mode" data-m="both">🔁 Internship + Full Time</button></div>
+
+  <div class="filters" id="filters"><button class="flt active" data-f="all">All companies</button><button class="flt" data-f="startup">🚀 Startups for gap / unemployed</button><button class="flt" data-f="gap">🤝 Career gap friendly</button></div>
+
+  <div class="companies" id="companies"></div>
+
+  <div class="card">
+    <div id="bigLogo" style="margin-bottom:10px"></div>
+    <p class="meta" id="meta"></p>
+    <label for="role">Select Role</label>
+    <select id="role"></select>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-t="jd">Job Description</button>
+      <button class="tab" data-t="elig">Eligibility</button>
+      <button class="tab" data-t="pkg">Package</button>
+      <button class="tab" data-t="bond">Bond</button>
+      <button class="tab" data-t="skills">Skills</button>
+    </div>
+    <div class="panel" id="panel"></div>
+
+    <h3 id="allH" style="margin:22px 0 0;font-size:16px">All roles at this company</h3>
+    <div class="table"><table id="all"></table></div>
+    <h3 id="chartH" style="margin:22px 0 6px;font-size:16px"></h3>
+    <div id="chart"></div>
+    <h3 style="margin:22px 0 0;font-size:16px" id="locH"></h3>
+    <div class="chips" id="locs"></div>
+    <h3 style="margin:26px 0 4px;font-size:16px">🤝 Programs that welcome career gaps</h3>
+    <p class="meta" style="margin-bottom:10px">Real returnship and restart programs reported in 2025–2026. Most are for women who worked before their break, so check each company's official page for eligibility and open dates.</p>
+    <div class="pk">
+      <div><div class="lbl">Tata SCIP (Tata Group)</div><div class="row"><span>For</span><span>Women back after a 1–8 year break</span></div><div class="row"><span>Offers</span><span>Live projects, about 500 hours over 6 months</span></div></div>
+      <div><div class="lbl">Accenture Career Reboot</div><div class="row"><span>For</span><span>2+ year career gap</span></div><div class="row"><span>Offers</span><span>Internship or direct hiring, training, mentoring</span></div></div>
+      <div><div class="lbl">Wipro returnship</div><div class="row"><span>For</span><span>Women returning after a break</span></div><div class="row"><span>Offers</span><span>Reskilling and re-entry into tech roles</span></div></div>
+      <div><div class="lbl">Amazon India Rekindle</div><div class="row"><span>For</span><span>Women returning to work</span></div><div class="row"><span>Offers</span><span>Structured return program</span></div></div>
+      <div><div class="lbl">IBM Tech Re-entry</div><div class="row"><span>For</span><span>Tech professionals after a break</span></div><div class="row"><span>Offers</span><span>Returnship into tech roles</span></div></div>
+      <div><div class="lbl">Volvo Group India ExcelHer</div><div class="row"><span>For</span><span>Professionals restarting careers</span></div><div class="row"><span>Offers</span><span>Career returnship</span></div></div>
+      <div><div class="lbl">Airbus Fly Again</div><div class="row"><span>For</span><span>Women after a career break</span></div><div class="row"><span>Offers</span><span>Return-to-work program in India</span></div></div>
+      <div><div class="lbl">TeamLease Digital Returnship</div><div class="row"><span>For</span><span>Women on career breaks</span></div><div class="row"><span>Offers</span><span>Reskilling for AI, ML and data roles (launched Mar 2026)</span></div></div>
+    </div>
+    <p class="note">Sample data for demo. Edit the COMPANIES object in the code to match real company details.</p>
+  </div>
+</div>
+
+<div id="demoSite" class="overlay" hidden><div class="ds"><div class="ds-bar"><span class="ds-url" id="dsUrl"></span><span class="demo-tag">DEMO SITE</span><button class="ds-btn" data-close="1">✕</button></div><div class="ds-head" id="dsHead"></div><div class="ds-body" id="dsBody"></div></div></div>
+<div id="notifyBox" class="overlay" hidden><div class="ds" style="max-width:460px" id="notifyIn"></div></div>
+<script>
+const COMPANIES = {
+  "Amazon": { location: "Hyderabad / Bengaluru", roles: {
+    "Data Analyst":   { jd: "Analyse business and customer data using SQL and Python. Build dashboards in QuickSight and Tableau. Work with product teams to turn data into decisions.", pkg: "₹12 LPA", bond: "1 Year" },
+    "Java Developer": { jd: "Build scalable backend services in Java and Spring. Design APIs for retail and AWS teams. Take part in code reviews and on-call rotations.", pkg: "₹18 LPA", bond: "1 Year" },
+    "Python Developer": { jd: "Develop automation and data pipelines in Python. Work with AWS Lambda, S3 and DynamoDB. Write clean, tested code.", pkg: "₹16 LPA", bond: "1 Year" } } },
+  "Deloitte": { location: "Hyderabad / Mumbai", roles: {
+    "Data Analyst":   { jd: "Clean and analyse client data for consulting projects. Create Power BI reports. Present insights to stakeholders.", pkg: "₹7.5 LPA", bond: "2 Years" },
+    "Java Developer": { jd: "Build enterprise applications for clients using Java and Spring Boot. Work in agile delivery teams.", pkg: "₹8 LPA", bond: "2 Years" } } },
+  "Wipro": { location: "Bengaluru / Chennai", roles: {
+    "Data Analyst":   { jd: "Analyse datasets with SQL and Excel. Build reports for internal and client teams. Support data quality checks.", pkg: "₹4.5 LPA", bond: "1.5 Years" },
+    "Java Developer": { jd: "Develop and maintain Java applications for client projects. Fix bugs, write unit tests and support releases.", pkg: "₹4.2 LPA", bond: "1.5 Years" },
+    "Python Developer": { jd: "Write Python scripts and APIs for client projects. Work with Django or Flask. Support testing and deployment.", pkg: "₹4.5 LPA", bond: "1.5 Years" } } },
+  "TCS": { location: "Hyderabad / Pune", roles: {
+    "Java Developer": { jd: "Build and support Java applications for global clients. Follow coding standards and take part in training programs.", pkg: "₹3.6 LPA", bond: "2 Years" },
+    "Python Developer": { jd: "Develop Python-based tools and services. Work with databases and REST APIs in client projects.", pkg: "₹3.8 LPA", bond: "2 Years" } } },
+  "Infosys": { location: "Mysuru / Hyderabad", roles: {
+    "Data Analyst":   { jd: "Work on data analysis and visualisation for client engagements using SQL and Tableau.", pkg: "₹4.5 LPA", bond: "1 Year" },
+    "Python Developer": { jd: "Build automation and data-processing solutions in Python. Collaborate with delivery teams.", pkg: "₹5 LPA", bond: "1 Year" } } }
+};
+
+const LOGOS = {
+  "Amazon":  { bg:"#FF9900", fg:"#111", t:"a" },
+  "Deloitte": { bg:"#86BC25", fg:"#111", t:"D" },
+  "Wipro":   { bg:"#7A3E9D", fg:"#fff", t:"W" },
+  "TCS":     { bg:"#0A4C9A", fg:"#fff", t:"T" },
+  "Infosys": { bg:"#007CC3", fg:"#fff", t:"i" }
+};
+const SKILLS = {
+  "Data Analyst":   { req:["SQL","Excel","Python (Pandas)","Statistics","Power BI / Tableau"], extra:["Machine Learning basics","Data storytelling","A/B testing"] },
+  "Java Developer": { req:["Core Java","OOP & Data Structures","Spring Boot","SQL / DBMS","REST APIs"], extra:["Microservices","Docker","Git & CI/CD"] },
+  "Python Developer": { req:["Python","Data Structures","Django / Flask","SQL / DBMS","REST APIs"], extra:["Automation scripting","Docker","Git & CI/CD"] }
+};
+// [monthly stipend in ₹, internship months, full-time conversion]
+const INTERN = {
+  "Amazon|Data Analyst":[50000,6,"Full-time offer on good performance"], "Amazon|Java Developer":[60000,6,"Full-time offer on good performance"], "Amazon|Python Developer":[55000,6,"Full-time offer on good performance"],
+  "Deloitte|Data Analyst":[25000,6,"Selective conversion"], "Deloitte|Java Developer":[25000,6,"Selective conversion"],
+  "Wipro|Data Analyst":[15000,6,"Full-time offer on good performance"], "Wipro|Java Developer":[12000,6,"Full-time offer on good performance"], "Wipro|Python Developer":[15000,6,"Full-time offer on good performance"],
+  "TCS|Java Developer":[10000,6,"Selective conversion"], "TCS|Python Developer":[12000,6,"Selective conversion"],
+  "Infosys|Data Analyst":[15000,6,"Full-time offer on good performance"], "Infosys|Python Developer":[18000,6,"Full-time offer on good performance"]
+};
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const cellsB = (r,v) => { const i = INTERN[company+"|"+r]; return (i ? `<td>${inr(i[0])}/mo</td><td>${i[1]} months</td>` : "<td>—</td><td>—</td>") + `<td>${v.pkg}</td><td>${v.bond}</td><td>${prob(company,r)[1]} months</td>`; };
+// probation in months: [direct full-time hire, after internship conversion]
+const PROB = {
+  "Amazon|Data Analyst":[6,3], "Amazon|Java Developer":[6,3], "Amazon|Python Developer":[6,3],
+  "Deloitte|Data Analyst":[6,3], "Deloitte|Java Developer":[6,3],
+  "Wipro|Data Analyst":[6,3], "Wipro|Java Developer":[6,3], "Wipro|Python Developer":[6,3],
+  "TCS|Java Developer":[6,3], "TCS|Python Developer":[6,3],
+  "Infosys|Data Analyst":[6,3], "Infosys|Python Developer":[6,3]
+};
+const prob = (c,r) => PROB[c+"|"+r] || [6,3];
+const CERT_NO = ["Wipro|Java Developer","TCS|Java Developer"]; // internships that do NOT give a certificate
+const certYes = (c,r) => !CERT_NO.includes(c+"|"+r);
+const cellsI = r => { const i = INTERN[company+"|"+r]; return i ? `<td>${inr(i[0])}/mo</td><td>${i[1]} months</td><td>${certYes(company,r)?"✅ Yes":"❌ No"}</td>` : "<td>—</td><td>—</td><td>—</td>"; };
+function pkgHtml(c,r,pkg){ const i = INTERN[c+"|"+r];
+  const p = prob(c,r), bothM = mode==="both";
+  const ft = `<div><div class="lbl">${bothM?"Full-time (after conversion)":"Full-time"}</div><div class="big">${pkg}</div><div class="meta">${r} at ${c}</div><div class="row"><span>${bothM?"Probation after conversion":"Probation period"}</span><span>${bothM?p[1]:p[0]} months</span></div></div>`;
+  if(!i) return `<div class="pk">${ft}</div>`;
+  const it = `<div><div class="lbl">Internship</div><div class="big">${inr(i[0])}<span style="font-size:16px"> / month</span></div><div class="row"><span>Duration</span><span>${i[1]} months</span></div><div class="row"><span>Total stipend</span><span>${inr(i[0]*i[1])}</span></div><div class="row"><span>Full-time after internship</span><span>${i[2]}</span></div><div class="row"><span>Certificate provided</span><span>${certYes(c,r)?"✅ Yes":"❌ No"}</span></div></div>`;
+  return mode==="placement" ? `<div class="pk">${ft}</div>` : mode==="internship" ? `<div class="pk">${it}</div>` : `<div class="pk">${it}${ft}</div>`; }
+const CERTS = {
+  "Data Analyst":   ["Google Data Analytics Professional Certificate","Microsoft Power BI Data Analyst (PL-300)","Tableau Desktop Specialist","SQL certification (HackerRank / Coursera)"],
+  "Java Developer": ["Oracle Certified Professional: Java SE","Spring Professional Certification","SQL certification (HackerRank / Coursera)"],
+  "Python Developer": ["PCEP / PCAP – Python Institute","Django or Flask course certificate","SQL certification (HackerRank / Coursera)"]
+};
+const COMPANY_CERTS = { "Amazon": ["AWS Certified Cloud Practitioner"], "Deloitte": ["Microsoft Azure Fundamentals (AZ-900)"] };
+function certsHtml(c,r){ const base = CERTS[r] || [], ex = COMPANY_CERTS[c] || [];
+  return `<div class="sk-h">Recommended certifications</div><div class="chips">${base.map(x=>`<span class="chip">🏅 ${x}</span>`).join("")}</div>` + (ex.length ? `<div class="sk-h">Bonus for ${c}</div><div class="chips">${ex.map(x=>`<span class="chip extra">⭐ ${x}</span>`).join("")}</div>` : "") + `<div class="sk-h">After the internship</div><div class="chips"><span class="chip">🎓 Internship completion certificate</span></div>`; }
+Object.assign(COMPANIES.Amazon.roles, {
+  "SDE": { jd: "Design, build and ship scalable software for Amazon retail and AWS. Solve problems with data structures and algorithms. Own features from design to launch.", pkg: "₹28 LPA", bond: "1 Year" },
+  "Cloud Support Associate": { jd: "Troubleshoot customer issues on AWS services. Work with Linux, networking and databases to fix cloud problems quickly.", pkg: "₹11 LPA", bond: "1 Year" },
+  "Business Analyst": { jd: "Define metrics, analyse operations data and recommend process improvements. Work with SQL and Excel alongside business teams.", pkg: "₹14 LPA", bond: "1 Year" }
+});
+Object.assign(COMPANIES.Deloitte.roles, {
+  "Audit Analyst": { jd: "Support financial audits, check records and prepare working papers. Work with client finance teams and follow audit standards.", pkg: "₹6.5 LPA", bond: "1.5 Years" },
+  "Technology Consultant": { jd: "Help clients adopt new systems. Gather requirements, configure solutions and support testing and rollout.", pkg: "₹8.5 LPA", bond: "2 Years" },
+  "Cybersecurity Analyst": { jd: "Monitor security alerts, run vulnerability checks and support incident response for client networks.", pkg: "₹9 LPA", bond: "2 Years" }
+});
+Object.assign(COMPANIES.Wipro.roles, {
+  "QA Test Engineer": { jd: "Write and run manual and automated test cases. Log defects and verify fixes using Selenium and Jira.", pkg: "₹4 LPA", bond: "1.5 Years" },
+  "Cloud Engineer": { jd: "Set up and maintain cloud infrastructure on Azure and AWS. Support deployments and monitor performance.", pkg: "₹5.5 LPA", bond: "1.5 Years" }
+});
+Object.assign(COMPANIES.TCS.roles, {
+  "System Engineer": { jd: "Develop, test and support software for TCS clients. Learn the project stack through onboarding and training.", pkg: "₹3.6 LPA", bond: "2 Years" },
+  "Business Process Associate": { jd: "Handle client back-office processes, data entry, customer queries and quality checks.", pkg: "₹2.8 LPA", bond: "1.5 Years" }
+});
+Object.assign(COMPANIES.Infosys.roles, {
+  "DevOps Engineer": { jd: "Build CI/CD pipelines, automate deployments and manage Docker and Kubernetes environments.", pkg: "₹6.5 LPA", bond: "1 Year" },
+  "Frontend Developer": { jd: "Build responsive web interfaces with HTML, CSS, JavaScript and React. Work with designers and backend teams.", pkg: "₹5.5 LPA", bond: "1 Year" }
+});
+Object.assign(SKILLS, {
+  "SDE": { req:["Data Structures & Algorithms","Java / C++ / Python","OOP","Problem solving","Databases"], extra:["System design","Distributed systems","Git"] },
+  "Cloud Support Associate": { req:["Linux","Networking basics","SQL / DBMS","Troubleshooting","Communication"], extra:["Scripting (Bash / Python)","Cloud fundamentals"] },
+  "Business Analyst": { req:["SQL","Excel","Data analysis","Communication","Problem solving"], extra:["Power BI / Tableau","Process mapping"] },
+  "Audit Analyst": { req:["Accounting basics","Excel","Attention to detail","Communication"], extra:["Tally / SAP","Data analytics"] },
+  "Technology Consultant": { req:["Communication","Requirement gathering","SQL basics","Problem solving"], extra:["SAP / Salesforce","Agile"] },
+  "Cybersecurity Analyst": { req:["Networking","Linux","Security fundamentals","Log analysis"], extra:["Ethical hacking tools","SIEM tools"] },
+  "QA Test Engineer": { req:["Manual testing","Test case design","SQL basics","Bug tracking (Jira)"], extra:["Selenium","API testing (Postman)"] },
+  "Cloud Engineer": { req:["Linux","Networking","AWS / Azure basics","Scripting"], extra:["Terraform","Docker"] },
+  "System Engineer": { req:["Programming basics","SQL / DBMS","Aptitude","Communication"], extra:["Java / Python","Git"] },
+  "Business Process Associate": { req:["Communication","Typing & data entry","Excel","Customer handling"], extra:["Voice & email support","Process quality"] },
+  "DevOps Engineer": { req:["Linux","Git","CI/CD (Jenkins)","Scripting"], extra:["Docker","Kubernetes","Cloud (AWS / Azure)"] },
+  "Frontend Developer": { req:["HTML & CSS","JavaScript","React","Responsive design"], extra:["TypeScript","Git","UI / UX basics"] }
+});
+Object.assign(INTERN, {
+  "Amazon|SDE":[80000,6,"Full-time offer on good performance"], "Amazon|Cloud Support Associate":[35000,6,"Full-time offer on good performance"], "Amazon|Business Analyst":[45000,6,"Full-time offer on good performance"],
+  "Deloitte|Audit Analyst":[20000,6,"Selective conversion"], "Deloitte|Technology Consultant":[25000,6,"Selective conversion"], "Deloitte|Cybersecurity Analyst":[28000,6,"Selective conversion"],
+  "Wipro|QA Test Engineer":[12000,6,"Full-time offer on good performance"], "Wipro|Cloud Engineer":[15000,6,"Full-time offer on good performance"],
+  "TCS|System Engineer":[10000,6,"Selective conversion"], "TCS|Business Process Associate":[8000,3,"Selective conversion"],
+  "Infosys|DevOps Engineer":[20000,6,"Full-time offer on good performance"], "Infosys|Frontend Developer":[18000,6,"Full-time offer on good performance"]
+});
+Object.assign(LOGOS, {
+  "Google":    { bg:"#4285F4", fg:"#fff", t:"G" },
+  "Microsoft": { bg:"#00A4EF", fg:"#fff", t:"M" },
+  "Accenture": { bg:"#A100FF", fg:"#fff", t:"A" },
+  "Cognizant": { bg:"#1A4CA1", fg:"#fff", t:"C" },
+  "Capgemini": { bg:"#12ABDB", fg:"#fff", t:"Cg" }
+});
+Object.assign(COMPANIES, {
+  "Google": { location: "Hyderabad / Bengaluru", roles: {
+    "SDE": { jd: "Build large-scale products used by billions. Write clean, tested code and design scalable systems with your team.", pkg: "₹32 LPA", bond: "None" },
+    "Data Analyst": { jd: "Analyse product and user data with SQL and Python. Build dashboards and share insights with product managers.", pkg: "₹20 LPA", bond: "None" },
+    "Cloud Engineer": { jd: "Build and support cloud infrastructure on Google Cloud. Improve reliability, security and performance.", pkg: "₹22 LPA", bond: "None" },
+    "Frontend Developer": { jd: "Build fast, accessible web interfaces with modern JavaScript frameworks. Work closely with designers.", pkg: "₹24 LPA", bond: "None" } } },
+  "Microsoft": { location: "Hyderabad / Bengaluru / Noida", roles: {
+    "SDE": { jd: "Develop software for Azure, Office and Windows. Design features, write tests and review code in agile teams.", pkg: "₹30 LPA", bond: "None" },
+    "Data Analyst": { jd: "Turn business data into insights using SQL, Python and Power BI. Support product and sales teams.", pkg: "₹18 LPA", bond: "None" },
+    "Cybersecurity Analyst": { jd: "Detect and respond to threats across cloud services. Run security reviews and improve defences.", pkg: "₹20 LPA", bond: "None" } } },
+  "Accenture": { location: "Hyderabad / Pune / Chennai", roles: {
+    "Technology Consultant": { jd: "Help clients modernise systems. Gather requirements, configure solutions and support delivery.", pkg: "₹4.6 LPA", bond: "1 Year" },
+    "Java Developer": { jd: "Build and maintain Java applications for global clients. Follow agile practices and write unit tests.", pkg: "₹4.5 LPA", bond: "1 Year" },
+    "QA Test Engineer": { jd: "Plan and run tests for client applications. Report defects and support release testing.", pkg: "₹4.2 LPA", bond: "1 Year" },
+    "Business Process Associate": { jd: "Run client business processes, handle queries and keep quality and turnaround targets.", pkg: "₹3 LPA", bond: "1 Year" } } },
+  "Cognizant": { location: "Chennai / Hyderabad", roles: {
+    "Java Developer": { jd: "Develop Java and Spring applications for clients in banking and healthcare. Take part in code reviews.", pkg: "₹4 LPA", bond: "1 Year" },
+    "Python Developer": { jd: "Write Python services and automation scripts. Work with APIs and databases in client projects.", pkg: "₹4.2 LPA", bond: "1 Year" },
+    "QA Test Engineer": { jd: "Create test cases, run regression tests and log defects across client projects.", pkg: "₹3.8 LPA", bond: "1 Year" },
+    "Business Analyst": { jd: "Work with clients to capture requirements, write documents and support user testing.", pkg: "₹5 LPA", bond: "1 Year" } } },
+  "Capgemini": { location: "Mumbai / Pune / Bengaluru", roles: {
+    "Java Developer": { jd: "Build Java applications for enterprise clients. Fix bugs, write tests and support releases.", pkg: "₹4.25 LPA", bond: "1 Year" },
+    "Cloud Engineer": { jd: "Support cloud migration and operations on AWS and Azure. Monitor systems and automate routine tasks.", pkg: "₹5 LPA", bond: "1 Year" },
+    "DevOps Engineer": { jd: "Set up CI/CD pipelines, manage containers and keep client deployments stable.", pkg: "₹5.5 LPA", bond: "1.5 Years" } } }
+});
+Object.assign(INTERN, {
+  "Google|SDE":[100000,6,"Full-time offer on good performance"], "Google|Data Analyst":[60000,6,"Full-time offer on good performance"], "Google|Cloud Engineer":[70000,6,"Full-time offer on good performance"], "Google|Frontend Developer":[75000,6,"Full-time offer on good performance"],
+  "Microsoft|SDE":[90000,6,"Full-time offer on good performance"], "Microsoft|Data Analyst":[55000,6,"Full-time offer on good performance"], "Microsoft|Cybersecurity Analyst":[60000,6,"Selective conversion"],
+  "Accenture|Technology Consultant":[15000,6,"Selective conversion"], "Accenture|Java Developer":[15000,6,"Selective conversion"], "Accenture|QA Test Engineer":[12000,6,"Selective conversion"], "Accenture|Business Process Associate":[10000,3,"Selective conversion"],
+  "Cognizant|Java Developer":[12000,6,"Full-time offer on good performance"], "Cognizant|Python Developer":[12000,6,"Full-time offer on good performance"], "Cognizant|QA Test Engineer":[10000,6,"Selective conversion"], "Cognizant|Business Analyst":[15000,6,"Full-time offer on good performance"],
+  "Capgemini|Java Developer":[12000,6,"Selective conversion"], "Capgemini|Cloud Engineer":[15000,6,"Full-time offer on good performance"], "Capgemini|DevOps Engineer":[18000,6,"Full-time offer on good performance"]
+});
+const LOGO_IMG = {"Wipro": {"icon": "data:image/jpeg;base64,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", "full": "data:image/jpeg;base64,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"}, "Capgemini": {"icon": "data:image/jpeg;base64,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", "full": "data:image/jpeg;base64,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"}, "Cognizant": {"icon": "data:image/jpeg;base64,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", "full": "data:image/jpeg;base64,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"}, "TCS": {"icon": "data:image/jpeg;base64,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", "full": "data:image/jpeg;base64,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"}};
+const LOGO_SVG = {
+  'Google': `<g fill='none' stroke-width='5'><path d='M6 16 A10 10 0 0 1 23.07 8.93' stroke='#EA4335'/><path d='M8.93 23.07 A10 10 0 0 1 6 16' stroke='#FBBC05'/><path d='M23.07 23.07 A10 10 0 0 1 8.93 23.07' stroke='#34A853'/><path d='M26 16 A10 10 0 0 1 23.07 23.07' stroke='#4285F4'/><path d='M16 16 H26' stroke='#4285F4' stroke-width='4.5'/></g>`,
+  'Microsoft': `<rect x='4' y='4' width='11' height='11' fill='#F25022'/><rect x='17' y='4' width='11' height='11' fill='#7FBA00'/><rect x='4' y='17' width='11' height='11' fill='#00A4EF'/><rect x='17' y='17' width='11' height='11' fill='#FFB900'/>`,
+  'Amazon': `<text x='16' y='19' text-anchor='middle' font-size='20' font-weight='700' font-family='Arial,sans-serif' fill='#111'>a</text><path d='M6 23 Q16 30 26 22' stroke='#FF9900' stroke-width='2.4' fill='none' stroke-linecap='round'/><path d='M22.5 21 L26.3 21.8 L25 25.4' stroke='#FF9900' stroke-width='2' fill='none' stroke-linecap='round'/>`,
+  'Deloitte': `<text x='6' y='23' font-size='22' font-weight='800' font-family='Arial,sans-serif' fill='#111'>D</text><circle cx='24' cy='22' r='3.4' fill='#86BC25'/>`,
+  'Accenture': `<polyline points='10,7 23,15 10,23' stroke='#A100FF' stroke-width='4.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`,
+  'Wipro': `<circle cx='16' cy='16' r='4' fill='#7A3E9D'/><circle cx='25' cy='16' r='3.2' fill='#E8318A'/><circle cx='22.4' cy='22.4' r='3.2' fill='#F6A81C'/><circle cx='16' cy='25' r='3.2' fill='#4BB04F'/><circle cx='9.6' cy='22.4' r='3.2' fill='#1C75BC'/><circle cx='7' cy='16' r='3.2' fill='#E8318A'/><circle cx='9.6' cy='9.6' r='3.2' fill='#F6A81C'/><circle cx='16' cy='7' r='3.2' fill='#4BB04F'/><circle cx='22.4' cy='9.6' r='3.2' fill='#1C75BC'/>`,
+  'TCS': `<text x='16' y='21' text-anchor='middle' font-size='14' font-weight='800' font-family='Arial,sans-serif' fill='#0A4C9A'>TCS</text>`,
+  'Infosys': `<text x='16' y='20' text-anchor='middle' font-size='8.5' font-weight='800' font-family='Arial,sans-serif' fill='#007CC3'>Infosys</text>`,
+  'Cognizant': `<text x='16' y='23' text-anchor='middle' font-size='22' font-weight='800' font-family='Arial,sans-serif' fill='#1A4CA1'>C</text><circle cx='24' cy='9' r='2.6' fill='#1A4CA1'/>`,
+  'Capgemini': `<text x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' font-family='Arial,sans-serif' fill='#12ABDB'>Cg</text>`
+};
+const logoHtml = c => LOGO_IMG[c] ? `<span class='logo svg'><img src='${LOGO_IMG[c].icon}' alt='${c}' style='width:30px;height:30px;object-fit:contain'></span>` : LOGO_SVG[c] ? `<span class='logo svg'><svg viewBox='0 0 32 32' width='30' height='30' xmlns='http://www.w3.org/2000/svg'>${LOGO_SVG[c]}</svg></span>` : `<span class='logo' style='background:${LOGOS[c].bg};color:${LOGOS[c].fg}'>${LOGOS[c].t}</span>`;
+const YEARS = [2021,2022,2023,2024,2025,2026];
+// sample base numbers per company: [internships, full-time placements]
+const HIRE_BASE = {Amazon:[14,9], Deloitte:[18,12], Wipro:[40,55], TCS:[60,90], Infosys:[35,50], Google:[6,4], Microsoft:[8,5], Accenture:[30,40], Cognizant:[28,35], Capgemini:[22,30]};
+const FI = [.6,.7,.85,1,1.1,1.25], FF = [.65,.5,.8,1,1.12,1.2];
+function renderChart(){
+  const b = HIRE_BASE[company] || [20,20];
+  const series = [];
+  if(mode!=="placement") series.push({n:"Internships", c:"#FF9900", v:FI.map(f=>Math.round(b[0]*f))});
+  if(mode!=="internship") series.push({n:"Full-time placements", c:"#2f5bea", v:FF.map(f=>Math.round(b[1]*f))});
+  const max = Math.max(...series.flatMap(s=>s.v)), top = Math.ceil(max/4/5)*5*4 || 20;
+  const W=640, H=270, L=52, B=40, T=16, ph=H-B-T, pw=W-L-10, gw=pw/YEARS.length, bw=Math.min(30,(gw-14)/series.length);
+  let g = "";
+  for(let k=0;k<=4;k++){ const y = T+ph-ph*k/4; g += `<line x1='${L}' x2='${W-10}' y1='${y}' y2='${y}' style='stroke:var(--line)'/><text x='${L-6}' y='${y+4}' text-anchor='end' font-size='11' style='fill:var(--muted)'>${Math.round(top*k/4)}</text>`; }
+  YEARS.forEach((yr,i) => {
+    const x0 = L+gw*i+(gw-bw*series.length)/2;
+    series.forEach((s,j) => { const h = ph*s.v[i]/top, x = x0+bw*j, y = T+ph-h; g += `<rect x='${x}' y='${y}' width='${bw-3}' height='${h}' rx='3' fill='${s.c}'/><text x='${x+(bw-3)/2}' y='${y-4}' text-anchor='middle' font-size='10' font-weight='700' style='fill:var(--text)'>${s.v[i]}</text>`; });
+    g += `<text x='${L+gw*i+gw/2}' y='${H-16}' text-anchor='middle' font-size='12' style='fill:var(--muted)'>${yr}</text>`;
+  });
+  const leg = series.map(s => `<span style='display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:13px'><i style='width:12px;height:12px;border-radius:3px;background:${s.c};display:inline-block'></i>${s.n}</span>`).join("");
+  const tbl = `<div class='table'><table><tr><th>Year</th>${series.map(s=>`<th>${s.n}</th>`).join('')}</tr>${YEARS.map((y,i)=>`<tr><td>${y}</td>${series.map(s=>`<td>${s.v[i]}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  $("chartH").textContent = `${company}: students selected each year`;
+  $("chart").innerHTML = `<div style='margin-bottom:6px'>${leg}</div><svg viewBox='0 0 ${W} ${H}' width='100%' style='display:block'>${g}<text x='12' y='${T+ph/2}' transform='rotate(-90 12 ${T+ph/2})' text-anchor='middle' font-size='12' style='fill:var(--muted)'>Number of students</text></svg>${tbl}`;
+}
+const STARTUPS = ["Razorpay","Postman","Meesho","Darwinbox","Zenoti"];
+Object.assign(LOGOS, {
+  "Razorpay": { bg:"#0C2451", fg:"#fff", t:"R" }, "Postman": { bg:"#FF6C37", fg:"#fff", t:"P" }, "Meesho": { bg:"#F43397", fg:"#fff", t:"M" },
+  "Darwinbox": { bg:"#1B365D", fg:"#fff", t:"D" }, "Zenoti": { bg:"#00A3AD", fg:"#fff", t:"Z" }
+});
+Object.assign(COMPANIES, {
+  "Razorpay": { location: "Bengaluru", roles: {
+    "Backend Developer": { jd: "Build payment APIs and services used by thousands of businesses. Work on reliability, scale and security with a small, fast team.", pkg: "₹14 LPA", bond: "None" },
+    "Frontend Developer": { jd: "Build the dashboard merchants use every day. Own features from design to release.", pkg: "₹12 LPA", bond: "None" },
+    "Data Analyst": { jd: "Analyse payment trends and merchant behaviour with SQL and Python. Share insights with product and risk teams.", pkg: "₹10 LPA", bond: "None" } } },
+  "Postman": { location: "Bengaluru", roles: {
+    "SDE": { jd: "Build features of the API platform used by developers worldwide. Ship quickly, write tests and learn from senior engineers.", pkg: "₹16 LPA", bond: "None" },
+    "Frontend Developer": { jd: "Build fast and friendly interfaces in React. Work closely with designers and product managers.", pkg: "₹14 LPA", bond: "None" },
+    "QA Test Engineer": { jd: "Test new releases, write automated checks and help keep quality high as the product grows.", pkg: "₹9 LPA", bond: "None" } } },
+  "Meesho": { location: "Bengaluru", roles: {
+    "Data Analyst": { jd: "Use SQL and Python to understand sellers and buyers. Build dashboards and run experiments.", pkg: "₹12 LPA", bond: "None" },
+    "Business Analyst": { jd: "Track business metrics, find problems and suggest fixes with operations and growth teams.", pkg: "₹11 LPA", bond: "None" },
+    "Backend Developer": { jd: "Build services that handle millions of orders. Work on performance and reliability.", pkg: "₹14 LPA", bond: "None" } } },
+  "Darwinbox": { location: "Hyderabad", roles: {
+    "Backend Developer": { jd: "Build HR-tech features used by large companies. Work on APIs, databases and integrations.", pkg: "₹8 LPA", bond: "None" },
+    "QA Test Engineer": { jd: "Test new product features, write test cases and help automate checks.", pkg: "₹5.5 LPA", bond: "None" },
+    "Business Analyst": { jd: "Work with customers and product teams to gather needs and write clear requirements.", pkg: "₹7 LPA", bond: "None" } } },
+  "Zenoti": { location: "Hyderabad", roles: {
+    "Frontend Developer": { jd: "Build clean, responsive screens for salon and spa software. Work with designers and backend teams.", pkg: "₹9 LPA", bond: "None" },
+    "Backend Developer": { jd: "Develop and scale services for bookings and payments. Write tested, maintainable code.", pkg: "₹10 LPA", bond: "None" },
+    "Data Analyst": { jd: "Analyse customer and business data to help product teams make decisions.", pkg: "₹7.5 LPA", bond: "None" } } }
+});
+Object.assign(SKILLS, { "Backend Developer": { req:["Java / Node.js / Python","SQL / DBMS","REST APIs","Data Structures"], extra:["Microservices","Docker","Cloud basics"] } });
+Object.assign(INTERN, {
+  "Razorpay|Backend Developer":[40000,6,"Full-time offer on good performance"], "Razorpay|Frontend Developer":[35000,6,"Full-time offer on good performance"], "Razorpay|Data Analyst":[30000,6,"Full-time offer on good performance"],
+  "Postman|SDE":[50000,6,"Full-time offer on good performance"], "Postman|Frontend Developer":[40000,6,"Full-time offer on good performance"], "Postman|QA Test Engineer":[20000,6,"Selective conversion"],
+  "Meesho|Data Analyst":[30000,6,"Full-time offer on good performance"], "Meesho|Business Analyst":[28000,6,"Full-time offer on good performance"], "Meesho|Backend Developer":[38000,6,"Full-time offer on good performance"],
+  "Darwinbox|Backend Developer":[25000,6,"Full-time offer on good performance"], "Darwinbox|QA Test Engineer":[15000,6,"Full-time offer on good performance"], "Darwinbox|Business Analyst":[18000,6,"Selective conversion"],
+  "Zenoti|Frontend Developer":[30000,6,"Full-time offer on good performance"], "Zenoti|Backend Developer":[32000,6,"Full-time offer on good performance"], "Zenoti|Data Analyst":[25000,6,"Selective conversion"]
+});
+Object.assign(HIRE_BASE, {Razorpay:[6,4], Postman:[5,3], Meesho:[8,6], Darwinbox:[10,7], Zenoti:[8,5]});
+// career gap: years of gap accepted per role (startups default 3, service companies 2, others 0 = case by case)
+const GAP = { "Darwinbox|QA Test Engineer":5, "Meesho|Business Analyst":4, "Amazon|Business Analyst":1, "Deloitte|Audit Analyst":1 };
+const GAP_SERVICE = ["TCS","Wipro","Infosys","Cognizant","Capgemini","Accenture"];
+const gapYears = (c,r) => { const k = c+"|"+r; if(k in GAP) return GAP[k]; if(STARTUPS.includes(c)) return 3; if(GAP_SERVICE.includes(c)) return 2; return 0; };
+let filt = "all";
+const visibleRoles = c => Object.keys(COMPANIES[c].roles).filter(r => filt!=="gap" || gapYears(c,r)>0);
+const visibleCompanies = () => Object.keys(COMPANIES).filter(c => filt==="startup" ? STARTUPS.includes(c) : filt==="gap" ? visibleRoles(c).length>0 : true);
+const gapNote = () => { const g = gapYears(company, role); return g>0 ? `<div class='banner gap'>🤝 Career gap welcome: up to ${g} year${g>1?'s':''} of gap accepted</div>` : `<div class='banner neutral'>ℹ️ Career gap: considered case by case</div>`; };
+function renderFilters(){ document.querySelectorAll('.flt').forEach(b => b.classList.toggle('active', b.dataset.f===filt)); }
+const COMPANY_EXTRA = { "Amazon": ["AWS (S3, Lambda, EC2)","System design","Leadership principles"] };
+function skillsHtml(c,r){ const s = SKILLS[r] || {req:[],extra:[]}; const ex = s.extra.concat(COMPANY_EXTRA[c]||[]);
+  return `<div class="sk-h">Required skills</div><div class="chips">${s.req.map(x=>`<span class="chip">${x}</span>`).join("")}</div><div class="sk-h">Extra skills (good to have)</div><div class="chips">${ex.map(x=>`<span class="chip extra">${x}</span>`).join("")}</div>`; }
+function renderLocs(){ $("locH").textContent = `${company} is hiring in`; $("locs").innerHTML = COMPANIES[company].location.split(" / ").map(l=>`<span class="chip">📍 ${l}</span>`).join(""); }
+// [days since posted, days left to apply]  (negative = already expired)
+const STATUS = {
+  "Amazon|Data Analyst":[0,20], "Amazon|Java Developer":[7,13], "Amazon|Python Developer":[21,-3],
+  "Deloitte|Data Analyst":[2,18], "Deloitte|Java Developer":[14,-1],
+  "Wipro|Data Analyst":[7,9], "Wipro|Java Developer":[30,-10], "Wipro|Python Developer":[1,25],
+  "TCS|Java Developer":[3,12], "TCS|Python Developer":[10,-5],
+  "Infosys|Data Analyst":[0,30], "Infosys|Python Developer":[7,4]
+};
+Object.assign(STATUS, {
+  "Amazon|SDE":[3,17], "Amazon|Cloud Support Associate":[5,10], "Amazon|Business Analyst":[12,-2],
+  "Deloitte|Audit Analyst":[1,22], "Deloitte|Technology Consultant":[9,6], "Deloitte|Cybersecurity Analyst":[20,-4],
+  "Wipro|QA Test Engineer":[4,15], "Wipro|Cloud Engineer":[7,11],
+  "TCS|System Engineer":[0,28], "TCS|Business Process Associate":[16,-6],
+  "Infosys|DevOps Engineer":[2,19], "Infosys|Frontend Developer":[8,5]
+});
+Object.assign(STATUS, {
+  "Google|SDE":[1,25], "Google|Data Analyst":[6,14], "Google|Cloud Engineer":[15,-2], "Google|Frontend Developer":[0,30],
+  "Microsoft|SDE":[2,20], "Microsoft|Data Analyst":[10,3], "Microsoft|Cybersecurity Analyst":[22,-7],
+  "Accenture|Technology Consultant":[4,16], "Accenture|Java Developer":[7,8], "Accenture|QA Test Engineer":[0,21], "Accenture|Business Process Associate":[18,-3],
+  "Cognizant|Java Developer":[3,19], "Cognizant|Python Developer":[9,5], "Cognizant|QA Test Engineer":[14,-1], "Cognizant|Business Analyst":[1,24],
+  "Capgemini|Java Developer":[5,12], "Capgemini|Cloud Engineer":[7,9], "Capgemini|DevOps Engineer":[2,27]
+});
+Object.assign(STATUS, {
+  "Razorpay|Backend Developer":[2,20], "Razorpay|Frontend Developer":[6,9], "Razorpay|Data Analyst":[12,-2],
+  "Postman|SDE":[1,24], "Postman|Frontend Developer":[8,6], "Postman|QA Test Engineer":[0,30],
+  "Meesho|Data Analyst":[3,18], "Meesho|Business Analyst":[7,10], "Meesho|Backend Developer":[15,-3],
+  "Darwinbox|Backend Developer":[0,26], "Darwinbox|QA Test Engineer":[4,14], "Darwinbox|Business Analyst":[9,7],
+  "Zenoti|Frontend Developer":[5,12], "Zenoti|Backend Developer":[2,21], "Zenoti|Data Analyst":[19,-5]
+});
+const applied = new Set(); let apps = [];
+try { apps = JSON.parse(localStorage.getItem('apps') || '[]'); } catch(err) {}
+const esc = t => String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function syncApplied(){ applied.clear(); apps.forEach(a => applied.add(a.c+'|'+a.r)); const b = document.getElementById('myApps'); if(b) b.textContent = `📄 My applications (${apps.length})`; }
+syncApplied();
+const applyBtn = (c,r) => applied.has(c+'|'+r) ? `<span class='apply done'>✅ Applied</span>` : `<button class='apply' data-ac='${c}' data-ar='${r}'>Apply now</button>`;
+let ds = {open:false, view:'list', c:'', r:''};
+const typeNow = () => mode==='internship' ? 'Internship' : mode==='both' ? 'Internship + Full-time' : 'Full-time';
+function renderDemo(){
+  const box = document.getElementById('demoSite');
+  if(!ds.open){ box.hidden = true; return; }
+  box.hidden = false;
+  const c = ds.c, head = document.getElementById('dsHead'), body = document.getElementById('dsBody'), url = document.getElementById('dsUrl');
+  let h = '', b = '';
+  if(ds.view==='mine'){
+    url.textContent = '🔒 demo-careers.com/my-applications';
+    h = `<div style='font-size:20px;font-weight:700'>📄 My applications</div>`;
+    b = apps.length ? apps.slice().reverse().map(a => `<div class='ds-role'><div><b>${esc(a.r)}</b> at ${esc(a.c)}<div class='meta' style='margin:2px 0 0'>${esc(a.type)} · ${esc(a.date)} · ${esc(a.id)}</div></div><span class='pill open'>Under review</span></div>`).join('') : `<p class='meta'>No applications yet. Pick an open role and tap Apply now.</p>`;
+    b += `<div style='margin-top:14px'><button class='ds-btn' data-close='1'>Close</button></div>`;
+  } else {
+    const slug = c.toLowerCase().replace(/[^a-z]/g,'');
+    url.textContent = `🔒 careers.${slug}-demo.com`;
+    h = `${logoHtml(c)}<div><div style='font-size:20px;font-weight:700'>Careers at ${esc(c)}</div><div class='meta' style='margin:0'>${esc(COMPANIES[c].location)}</div></div>`;
+    if(ds.view==='list'){
+      const names = Object.keys(COMPANIES[c].roles).filter(n => n!==ds.r).sort((x,y) => st(c,x).expired - st(c,y).expired);
+      const list = [ds.r];
+      b = `<h3 style='margin:0 0 4px'>Open positions (${list.length})</h3><p class='meta' style='margin:0'>Choose a role and apply in two minutes.</p>` + list.map(n => {
+        const d = COMPANIES[c].roles[n], s2 = st(c,n);
+        const act = applied.has(c+'|'+n) ? `<span class='apply done'>✅ Applied</span>` : s2.expired ? `<span class='pill expired'>Closed</span>` : `<button class='apply' data-form='${n}'>Apply</button>`;
+        return `<div class='ds-role ${n===ds.r?'sel':''}'><div><b>${n}</b>${n===ds.r?` <span class='pill open'>Selected</span>`:''}<div class='meta' style='margin:2px 0 0'>${d.pkg} · ${postedText(s2.posted)} · ${leftText(s2.left)}</div></div><div>${act}</div></div>`;
+      }).join('') + `<div style='margin-top:14px'><button class='ds-btn' data-close='1'>Back to portal</button></div>`;
+    } else if(ds.view==='form'){
+      b = `<h3 style='margin:0 0 2px'>Apply for ${esc(ds.r)}</h3><p class='meta'>${esc(c)} · ${typeNow()}</p>
+        <label>Full name</label><input id='fName' placeholder='Your full name'>
+        <label>Email</label><input id='fMail' placeholder='you@example.com'>
+        <label>Phone</label><input id='fPhone' placeholder='10-digit mobile number'>
+        <label>Career gap</label><select id='fGap'><option>No gap</option><option>Up to 1 year</option><option>1 to 2 years</option><option>2 to 3 years</option><option>More than 3 years</option></select>
+        <div id='fErr' style='color:#b42318;font-size:13px;min-height:18px'></div>
+        <div style='display:flex;gap:8px;margin-top:6px'><button class='apply' data-submit='1'>Submit application</button><button class='ds-btn' data-close='1'>Cancel</button></div>`;
+    } else if(ds.view==='done'){
+      const a = ds.last;
+      b = `<div style='text-align:center;padding:6px 0 4px'><div style='font-size:44px'>🎉</div><h3 style='margin:6px 0 4px'>Application submitted</h3><p style='margin:0'>You applied for <b>${esc(a.r)}</b> at <b>${esc(a.c)}</b>.</p></div>
+        <div class='pk' style='margin-top:12px'><div><div class='row'><span>Application ID</span><span>${esc(a.id)}</span></div><div class='row'><span>Applicant</span><span>${esc(a.name)}</span></div><div class='row'><span>Email</span><span>${esc(a.mail)}</span></div><div class='row'><span>Type</span><span>${esc(a.type)}</span></div><div class='row'><span>Career gap</span><span>${esc(a.gap)}</span></div><div class='row'><span>Date</span><span>${esc(a.date)}</span></div><div class='row'><span>Status</span><span>Under review</span></div></div></div>
+        <div class='sk-h'>What happens next</div><div class='chips'><span class='chip'>1 Resume screening</span><span class='chip'>2 Online assessment</span><span class='chip'>3 Interview</span><span class='chip'>4 Offer</span></div>
+        <div style='display:flex;gap:8px;margin-top:14px'><button class='ds-btn' data-close='1'>Close</button></div>`;
+    }
+  }
+  head.innerHTML = h; body.innerHTML = b;
+}
+function submitApp(){
+  const g = id => document.getElementById(id).value.trim();
+  const name = g('fName'), mail = g('fMail'), phone = g('fPhone'), gap = g('fGap');
+  if(!name || !/^\S+@\S+\.\S+$/.test(mail)){ document.getElementById('fErr').textContent = 'Please enter your name and a valid email.'; return; }
+  const a = {id:'APP-'+Math.floor(100000+Math.random()*900000), c:ds.c, r:ds.r, type:typeNow(), name, mail, phone, gap, date:new Date().toLocaleDateString('en-IN')};
+  apps.push(a);
+  try { localStorage.setItem('apps', JSON.stringify(apps)); } catch(err) {}
+  syncApplied(); ds.view = 'done'; ds.last = a; renderDemo(); renderPanel();
+}
+document.addEventListener('click', e => {
+  const t = e.target; if(!t || !t.closest) return;
+  let b;
+  if((b = t.closest('[data-ac]'))){ ds = {open:true, view:'form', c:b.dataset.ac, r:b.dataset.ar}; renderDemo(); return; }
+  if(t.closest('[data-mine]')){ ds = {open:true, view:'mine', c:'', r:''}; renderDemo(); return; }
+  if(!ds.open) return;
+  if(t.id==='demoSite' || t.closest('[data-close]')){ ds.open = false; renderDemo(); return; }
+  if((b = t.closest('[data-form]'))){ ds.r = b.dataset.form; ds.view = 'form'; renderDemo(); return; }
+  if(t.closest('[data-back]') || t.closest('[data-more]')){ ds.view = 'list'; renderDemo(); return; }
+  if(t.closest('[data-submit]')) submitApp();
+});
+const QUAL = {
+  "SDE":"B.E / B.Tech (CSE, IT, ECE, EEE), M.Tech or MCA", "Java Developer":"B.E / B.Tech (any branch), MCA or M.Sc (CS / IT)", "Python Developer":"B.E / B.Tech (any branch), MCA or M.Sc (CS / IT)",
+  "Backend Developer":"B.E / B.Tech (CSE, IT, ECE), MCA or M.Sc (CS)", "Frontend Developer":"B.E / B.Tech (CSE, IT), MCA or B.Sc (CS)",
+  "Data Analyst":"B.E / B.Tech, B.Sc / M.Sc (Maths, Stats, CS) or MBA (Analytics)", "Business Analyst":"B.E / B.Tech, BBA, B.Com or MBA",
+  "Cloud Support Associate":"B.E / B.Tech, MCA or B.Sc (CS / IT)", "Cloud Engineer":"B.E / B.Tech (CSE, IT, ECE), MCA or B.Sc (CS / IT)", "DevOps Engineer":"B.E / B.Tech (CSE, IT, ECE) or MCA",
+  "QA Test Engineer":"B.E / B.Tech, MCA or B.Sc (CS / IT)", "System Engineer":"B.E / B.Tech (any branch), MCA or M.Sc",
+  "Audit Analyst":"B.Com / M.Com, BBA, CA Inter or MBA (Finance)", "Technology Consultant":"B.E / B.Tech (any branch) or MBA", "Cybersecurity Analyst":"B.E / B.Tech (CSE, IT, ECE), M.Tech or MCA",
+  "Business Process Associate":"Any graduate (B.A / B.Com / B.Sc / BBA)"
+};
+const ROLE_NOTE = {
+  "SDE":"Strong in data structures and algorithms", "Java Developer":"Good in Java and OOP; one project preferred", "Python Developer":"Good in Python; one project preferred",
+  "Backend Developer":"Comfortable with APIs and databases; one project preferred", "Frontend Developer":"HTML, CSS, JavaScript; a portfolio of 1 or 2 projects",
+  "Data Analyst":"Comfortable with SQL and Excel; a project or case study helps", "Business Analyst":"Good communication and problem solving",
+  "Cloud Support Associate":"Strong troubleshooting; ready for rotational shifts", "Cloud Engineer":"Linux and cloud basics; a cloud certification is a plus", "DevOps Engineer":"Linux, Git and CI/CD basics",
+  "QA Test Engineer":"Attention to detail; knows testing basics", "System Engineer":"Good aptitude and programming basics",
+  "Audit Analyst":"Basic accounting knowledge; CA Inter is a plus", "Technology Consultant":"Strong communication; ready to travel to client sites",
+  "Cybersecurity Analyst":"Networking basics; a security certification is a plus", "Business Process Associate":"Good English communication; ready for rotational shifts"
+};
+const ELIG_CO = {
+  Amazon:{marks:"7.0 CGPA (70%) and above in graduation", bl:"No active backlogs", proc:"Online coding test, 2 or 3 technical interviews, bar-raiser round"},
+  Google:{marks:"7.5 CGPA (75%) and above in graduation", bl:"No active backlogs", proc:"Online coding round, 3 or 4 technical interviews, behavioural round"},
+  Microsoft:{marks:"7.5 CGPA (75%) and above in graduation", bl:"No active backlogs", proc:"Online coding test, 3 technical interviews, hiring manager round"},
+  Deloitte:{marks:"60% or 6.0 CGPA in 10th, 12th and graduation", bl:"No active backlogs", proc:"Online aptitude and technical test, group discussion, technical and HR interviews"},
+  Wipro:{marks:"60% or 6.0 CGPA in 10th, 12th and graduation", bl:"No active backlogs (cleared backlogs allowed)", proc:"Online aptitude and coding test, technical interview, HR interview"},
+  TCS:{marks:"60% or 6.0 CGPA in 10th, 12th and graduation", bl:"No active backlogs", proc:"National qualifier test, technical interview, managerial and HR interview"},
+  Infosys:{marks:"60% or 6.0 CGPA in 10th, 12th and graduation", bl:"No active backlogs", proc:"Online reasoning and coding test, technical interview, HR interview"},
+  Accenture:{marks:"60% or 6.0 CGPA in 10th, 12th and graduation", bl:"No active backlogs", proc:"Cognitive and technical assessment, communication test, interview"},
+  Cognizant:{marks:"60% or 6.0 CGPA in 10th, 12th and graduation", bl:"No active backlogs", proc:"Online aptitude and coding test, technical interview, HR interview"},
+  Capgemini:{marks:"60% or 6.0 CGPA in 10th, 12th and graduation", bl:"No active backlogs", proc:"Online game-based aptitude test, technical interview, HR interview"},
+  _startup:{marks:"No strict cutoff; skills and projects matter more", bl:"Backlogs are fine if you can show the skills", proc:"Take-home assignment, 1 or 2 technical interviews, culture chat"}
+};
+function eligHtml(c,r){
+  const e = ELIG_CO[c] || ELIG_CO._startup, sk = (SKILLS[r] && SKILLS[r].req ? SKILLS[r].req : []).slice(0,4).join(', ');
+  const g = gapYears(c,r);
+  const batch = mode==='internship' ? 'Pre-final and final year students (2027 and 2028 batches)' : mode==='both' ? 'Internship: 2027 and 2028 batches · Full-time: 2026 and 2027 batches' : '2026 and 2027 graduates';
+  const rows = [
+    ['Qualification', QUAL[r] || 'Any graduate'],
+    ['Minimum marks', e.marks],
+    ['Backlogs', e.bl],
+    ['Eligible batch', batch],
+    ['Experience', mode==='internship' ? 'Not needed' : 'Freshers (0 years)'],
+    ['Must-have skills', sk || 'Basic skills for the role'],
+    ['Selection process', e.proc],
+    ['Career gap', g>0 ? `Up to ${g} year${g>1?'s':''} of gap accepted` : 'Considered case by case'],
+    ['Good to know', ROLE_NOTE[r] || 'Good communication']
+  ];
+  return `<div class='pk'><div><div class='lbl'>Eligibility · ${esc(r)} at ${esc(c)}</div>${rows.map(x => `<div class='row'><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div></div><p class='note' style='margin-top:8px'>Sample criteria for demo. Always check the company’s official notification.</p>`;
+}
+const c0 = () => company;
+const reopenDays = s => Math.max(5, 21 - (-s.left)*2);
+const CH = {
+  email:{icon:'📧', label:'Email', ph:'you@example.com'},
+  whatsapp:{icon:'💬', label:'WhatsApp', ph:'10-digit WhatsApp number'},
+  sms:{icon:'📱', label:'SMS', ph:'10-digit mobile number'},
+  call:{icon:'📞', label:'Phone call', ph:'10-digit phone number'}
+};
+let notified = {};
+try { notified = JSON.parse(localStorage.getItem('notify2') || '{}'); } catch(err) {}
+const saveN = () => { try { localStorage.setItem('notify2', JSON.stringify(notified)); } catch(err) {} };
+const notifyBtn = (c,r) => { const k = c+'|'+r, n = notified[k]; return `<button class='notify ${n?'on':''}' data-k='${k}'>${n ? '✅ Notifying via ' + CH[n.ch].label : '🔔 Notify me'}</button>`; };
+let nf = {open:false, k:'', c:'', r:'', ch:'email', done:false};
+function renderNotify(){
+  const box = document.getElementById('notifyBox');
+  if(!nf.open){ box.hidden = true; return; }
+  box.hidden = false;
+  const cur = notified[nf.k], s2 = st(nf.c, nf.r);
+  let h = `<div class='ds-bar'><span class='ds-url'>🔔 Notify me when this role reopens</span><button class='ds-btn' data-nclose='1'>✕</button></div><div class='ds-body'>`;
+  h += `<h3 style='margin:0 0 2px'>${esc(nf.r)} at ${esc(nf.c)}</h3><p class='meta'>Expected to reopen in about ${reopenDays(s2)} days</p>`;
+  if(nf.done){
+    const n = notified[nf.k];
+    h += `<div class='banner open'>✅ Done! We will notify you via ${CH[n.ch].label} at ${esc(n.to)}.</div><button class='apply' data-nclose='1'>Close</button>`;
+  } else {
+    h += `<div class='sk-h'>How should we notify you?</div><div class='chips'>` + Object.entries(CH).map(([id,v]) => `<button class='flt ${nf.ch===id?'active':''}' data-nch='${id}'>${v.icon} ${v.label}</button>`).join('') + `</div>`;
+    h += `<label style='display:block;font-size:13px;font-weight:600;margin:12px 0 4px'>${nf.ch==='email' ? 'Email address' : 'Phone number'}</label><input id='nTo' placeholder='${CH[nf.ch].ph}' value='${cur && cur.ch===nf.ch ? esc(cur.to) : ''}'>`;
+    h += `<div id='nErr' style='color:#b42318;font-size:13px;min-height:18px;margin-top:4px'></div><div style='display:flex;gap:8px;margin-top:6px'><button class='apply' data-nsave='1'>Save</button>${cur ? `<button class='ds-btn' data-ncancel='1'>Stop notifications</button>` : ''}</div>`;
+  }
+  document.getElementById('notifyIn').innerHTML = h + `</div>`;
+}
+function saveNotify(){
+  const to = document.getElementById('nTo').value.trim(), err = document.getElementById('nErr');
+  if(nf.ch==='email'){ if(!/^\S+@\S+\.\S+$/.test(to)){ err.textContent = 'Please enter a valid email address.'; return; } }
+  else { const d = to.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''); if(!/^[6-9]\d{9}$/.test(d)){ err.textContent = 'Please enter a valid 10-digit mobile number.'; return; } }
+  notified[nf.k] = {ch:nf.ch, to}; saveN(); nf.done = true; renderNotify(); renderPanel();
+}
+document.addEventListener('click', e => {
+  const t = e.target; if(!t || !t.closest) return; let b;
+  if((b = t.closest('.notify'))){ const k = b.dataset.k, parts = k.split('|'), n = notified[k]; nf = {open:true, k, c:parts[0], r:parts[1], ch:n ? n.ch : 'email', done:false}; renderNotify(); return; }
+  if(!nf.open) return;
+  if(t.id==='notifyBox' || t.closest('[data-nclose]')){ nf.open = false; renderNotify(); return; }
+  if((b = t.closest('[data-nch]'))){ nf.ch = b.dataset.nch; renderNotify(); return; }
+  if(t.closest('[data-ncancel]')){ delete notified[nf.k]; saveN(); nf.open = false; renderNotify(); renderPanel(); return; }
+  if(t.closest('[data-nsave]')) saveNotify();
+});
+function st(c,r){ const s = STATUS[c+"|"+r] || [0,30]; return {posted:s[0], left:s[1], expired:s[1]<0}; }
+function postedText(d){ if(d===0) return "Posted today"; if(d===1) return "Posted yesterday"; if(d===7) return "Posted 1 week ago"; if(d%7===0) return `Posted ${d/7} weeks ago`; return `Posted ${d} days ago`; }
+function leftText(n){ if(n<0) return n===-1 ? "Expired yesterday" : `Expired ${-n} days ago`; if(n===0) return "Closes today"; return `Closes in ${n} day${n>1?'s':''}`; }
+let company = Object.keys(COMPANIES)[0], role = null, tab = "jd", mode = "placement";
+const $ = id => document.getElementById(id);
+
+function renderCompanies(){
+  $("companies").innerHTML = visibleCompanies().map(c =>
+    `<button class="co ${c===company?'active':''}" data-c="${c}">${logoHtml(c)}${c}</button>`).join("");
+}
+function renderRoles(){
+  const roles = visibleRoles(company);
+  if(!roles.includes(role)) role = roles[0];
+  $("role").innerHTML = roles.map(r => `<option value="${r}" ${r===role?'selected':''}>${r}${st(company,r).expired&&!document.body.classList.contains('is-admin')?' — Expired':''}</option>`).join("");
+  $("meta").textContent = `${company}${STARTUPS.includes(company)?" 🚀 Startup":""} · ${COMPANIES[company].location} · ${roles.length} open role${roles.length>1?'s':''}`;
+}
+function renderPanel(){
+  const d = COMPANIES[company].roles[role];
+  let html = "";
+  if(tab==="jd") html = mode==="internship" ? `<p><b>Internship role.</b> ${d.jd}</p><p class="meta">You work on real tasks with a mentor. See the Stipend tab for pay, duration and full-time conversion.</p>` : `<p>${d.jd}</p>`;
+  if(tab==="skills") html = skillsHtml(company, role);
+  if(tab==="elig") html = eligHtml(company, role);
+  if(tab==="pkg") html = pkgHtml(company, role, d.pkg);
+  if(tab==="bond") html = `<div class="big">${d.bond}</div><div class="meta">Service bond for ${role} at ${company}</div>`;
+  const s = st(company, role);
+  const banner = `<div class="banner ${s.expired?'expired':'open'}"><span>${s.expired?'⛔ Expired':'✅ Open'}</span><span>${postedText(s.posted)}</span><span>${leftText(s.left)}</span>${s.expired?`<span>🔄 Reopens in about ${reopenDays(s)} days</span>${notifyBtn(company,role)}`:applyBtn(company,role)}</div>`;
+  $("panel").innerHTML = banner + gapNote() + `<div class="${s.expired?'dim':''}">${html}</div>`;
+  $("all").innerHTML = `<tr><th>Role</th>${mode==="internship"?"<th>Stipend</th><th>Duration</th><th>Certificate</th>":mode==="both"?"<th>Stipend</th><th>Duration</th><th>Package</th><th>Bond</th><th>Probation</th>":"<th>Package</th><th>Bond</th><th>Probation</th>"}<th>Posted</th><th>Status</th></tr>` +
+    visibleRoles(company).map(r => [r, COMPANIES[company].roles[r]]).map(([r,v]) =>
+      `<tr class="${r===role?'sel':''}"><td>${r}</td>${mode==="internship"?cellsI(r):mode==="both"?cellsB(r,v):`<td>${v.pkg}</td><td>${v.bond}</td><td>${prob(company,r)[0]} months</td>`}<td>${postedText(st(company,r).posted).replace('Posted ','')}</td><td><span class="pill ${st(company,r).expired?'expired':'open'}">${st(company,r).expired?'Expired':'Open'}</span>${st(company,r).expired?` ${notifyBtn(c0(),r)}<span class="reo">Reopens in ~${reopenDays(st(company,r))} days</span>`:` ${applyBtn(company,r)}`}</td></tr>`).join("");
+}
+function applyMode(){
+  const im = mode==="internship";
+  document.querySelector('[data-t="pkg"]').textContent = im ? "Stipend" : mode==="both" ? "Stipend & Package" : "Package";
+  document.querySelector('[data-t="bond"]').style.display = im ? "none" : "";
+  if(im && tab==="bond") tab = "jd";
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.t===tab));
+  document.querySelectorAll(".mode").forEach(b => b.classList.toggle("active", b.dataset.m===mode));
+  $("allH").textContent = im ? "All internships at this company" : mode==="both" ? "All internships + full-time roles at this company" : "All roles at this company";
+  $("sub").textContent = im ? "Pick a company, then a role, to see its internship details, stipend, duration and skills." : mode==="both" ? "Pick a company, then a role, to see the internship stipend and the full-time package together." : "Pick a company, then a role, to see its job description, package and bond terms.";
+}
+$("modes").addEventListener("click", e => { const b = e.target.closest(".mode"); if(b){ mode = b.dataset.m; renderAll(); } });
+function renderBig(){ const L = LOGO_IMG[company]; $('bigLogo').innerHTML = L ? `<span style='display:inline-block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px'><img src='${L.full}' alt='${company}' style='height:56px;display:block;object-fit:contain'></span>` : `<span style='display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;color:#111;font-weight:700'>${logoHtml(company)} ${company}</span>`; }
+$('filters').addEventListener('click', e => { const b = e.target.closest('.flt'); if(b){ filt = b.dataset.f; renderAll(); } });
+function renderAll(){ const vc = visibleCompanies(); if(!vc.includes(company)) company = vc[0]; renderFilters(); applyMode(); renderCompanies(); renderBig(); renderRoles(); renderPanel(); renderLocs(); renderChart(); }
+
+$("companies").addEventListener("click", e => { const b = e.target.closest(".co"); if(b){ company = b.dataset.c; renderAll(); } });
+$("role").addEventListener("change", e => { role = e.target.value; renderPanel(); });
+$("tabs").addEventListener("click", e => {
+  const t = e.target.dataset.t; if(!t) return;
+  tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.t===t));
+  renderPanel();
+});
+// ===== SPI.com extension: 5 new roles per company, new startups, login + admin panel =====
+(function(){
+const T={
+"Full Stack Developer":[4.5,"Build web features end to end, from React screens to APIs and databases. Ship small, tested changes with your team.",["HTML, CSS, JavaScript","React","Node.js / Java","SQL / DBMS"],["Docker","Git & CI/CD"],"B.E / B.Tech (CSE, IT), MCA or B.Sc (CS)","One end-to-end project preferred"],
+"Data Engineer":[5.5,"Build and maintain data pipelines and warehouses. Move data from many sources into clean tables for analysts.",["SQL","Python","ETL basics","Data warehousing"],["Spark","Airflow","Cloud (AWS / Azure)"],"B.E / B.Tech (CSE, IT), MCA or M.Sc (CS)","Comfortable with SQL and Python"],
+"Data Scientist":[6,"Build models and run experiments on real data. Explain findings clearly to product and business teams.",["Python","Statistics","Machine Learning","SQL"],["Deep learning","A/B testing"],"B.E / B.Tech, M.Sc (Maths, Stats, CS) or M.Tech","A project or Kaggle work helps"],
+"Machine Learning Engineer":[6.5,"Train, test and deploy machine learning models into products. Work with data and platform teams to keep models reliable.",["Python","ML algorithms","Data structures","SQL"],["PyTorch / TensorFlow","MLOps","Cloud basics"],"B.E / B.Tech (CSE, IT, ECE), M.Tech or MCA","ML project or internship preferred"],
+"Mobile App Developer":[4.5,"Build and ship Android or iOS apps. Work with designers and backend teams on smooth, fast screens.",["Kotlin / Swift / Flutter","REST APIs","OOP","Git"],["React Native","App store release"],"B.E / B.Tech (CSE, IT), MCA or B.Sc (CS)","One demo app preferred"],
+"UI/UX Designer":[4,"Design simple, friendly screens and flows. Run quick user tests and hand clean designs to developers.",["Figma","User research","Wireframing","Design basics"],["Prototyping","Accessibility"],"B.Des, B.E / B.Tech or any graduate with a portfolio","A portfolio of 2 or 3 projects"],
+"Product Analyst":[5,"Study product usage data, track key metrics and suggest improvements. Work with product managers and engineers.",["SQL","Excel","Analytics","Communication"],["Python","Experiment design"],"B.E / B.Tech, BBA, B.Com or MBA","Good with numbers and clear writing"],
+"Technical Support Engineer":[3.2,"Help customers fix technical problems over email, chat and calls. Find root causes and document fixes.",["Troubleshooting","Networking basics","Communication","SQL basics"],["Linux","Scripting"],"B.E / B.Tech, MCA or B.Sc (CS / IT)","Ready for rotational shifts"],
+"Database Administrator":[4,"Keep databases fast, safe and backed up. Tune queries, manage access and support releases.",["SQL","DBMS","Backup & recovery","Performance tuning"],["Oracle / PostgreSQL","Shell scripting"],"B.E / B.Tech, MCA or B.Sc (CS / IT)","Strong DBMS fundamentals"],
+"Network Engineer":[3.8,"Set up and monitor office and data-centre networks. Fix connectivity issues and keep systems secure.",["Networking (TCP/IP)","Routers & switches","Troubleshooting","Linux basics"],["CCNA","Firewalls"],"B.E / B.Tech (ECE, CSE, IT) or B.Sc (CS / IT)","CCNA is a plus"],
+"Site Reliability Engineer":[6,"Keep services fast and available. Automate operations, monitor systems and respond to incidents.",["Linux","Scripting (Python / Bash)","Networking","Monitoring"],["Kubernetes","Terraform","Cloud"],"B.E / B.Tech (CSE, IT, ECE) or MCA","Linux and scripting comfort"],
+"Automation Test Engineer":[4.2,"Write automated tests for web and API features. Run them in CI and report issues early.",["Selenium","Java / Python","API testing","SQL basics"],["CI/CD","Cypress / Playwright"],"B.E / B.Tech, MCA or B.Sc (CS / IT)","One automation project helps"],
+"Project Coordinator":[3.5,"Track tasks, schedules and risks for delivery teams. Keep clients and teams updated.",["Communication","Excel","Planning","Documentation"],["Jira","Agile basics"],"Any graduate or MBA","Organised and clear communicator"],
+"HR Associate":[3.2,"Support hiring, onboarding and employee queries. Schedule interviews and maintain records.",["Communication","Excel","Recruitment basics","MS Office"],["HRIS tools","Employee engagement"],"BBA, B.Com, MBA (HR) or any graduate","Good people skills"],
+"Digital Marketing Analyst":[3.5,"Run and measure online campaigns. Report on traffic, leads and cost, and suggest improvements.",["SEO / SEM basics","Google Analytics","Excel","Content basics"],["SQL","A/B testing"],"BBA, B.Com, MBA or any graduate","A small campaign or blog helps"],
+"Salesforce Developer":[4.5,"Customise Salesforce with Apex, Lightning and flows for client business needs.",["Salesforce basics","Apex","JavaScript","SOQL"],["Lightning Web Components","Integrations"],"B.E / B.Tech, MCA or B.Sc (CS)","Trailhead badges are a plus"],
+"SAP Consultant":[4.5,"Configure and support SAP modules for finance, supply chain or HR. Gather needs and test solutions.",["SAP basics","Business processes","Communication","Excel"],["ABAP","SAP S/4HANA"],"B.E / B.Tech, MBA, B.Com or MCA","Interest in business processes"],
+"Technical Writer":[3.5,"Write clear guides, API docs and release notes. Work with engineers to keep docs accurate.",["Writing","Basic tech knowledge","Documentation tools","Attention to detail"],["Markdown / Git","API docs"],"Any graduate; B.Tech or English degree preferred","Writing samples help"],
+"Customer Success Associate":[3.5,"Help customers get value from the product. Answer questions, run onboarding and track renewals.",["Communication","Problem solving","Excel","Product learning"],["SQL basics","CRM tools"],"Any graduate","Friendly, clear communicator"],
+"Solutions Associate":[5,"Work with customers to design simple technical solutions and demos. Bridge sales and engineering teams.",["Communication","Cloud basics","SQL / DBMS","Problem solving"],["Presales","APIs"],"B.E / B.Tech (any branch) or MCA","Strong communication"],
+"Security Engineer":[6,"Find and fix security weaknesses. Review code, run scans and help teams build safely.",["Networking","Linux","Security fundamentals","Scripting"],["Pen testing","Cloud security"],"B.E / B.Tech (CSE, IT, ECE), M.Tech or MCA","Security certification is a plus"],
+"Software Engineer Trainee":[3.6,"Join a training programme, then build and test software on live client projects.",["Programming basics","DBMS","Aptitude","Communication"],["Java / Python","Git"],"B.E / B.Tech (any branch), MCA or M.Sc","Good aptitude and fundamentals"]
+};
+const P={
+"Amazon":["Full Stack Developer","Data Engineer","Machine Learning Engineer","Site Reliability Engineer","Solutions Associate"],
+"Google":["Machine Learning Engineer","Data Engineer","Site Reliability Engineer","UI/UX Designer","Security Engineer"],
+"Microsoft":["Full Stack Developer","Machine Learning Engineer","Solutions Associate","Product Analyst","UI/UX Designer"],
+"Deloitte":["Salesforce Developer","SAP Consultant","Project Coordinator","Data Engineer","HR Associate"],
+"Wipro":["Full Stack Developer","Network Engineer","Database Administrator","Technical Support Engineer","SAP Consultant"],
+"TCS":["Software Engineer Trainee","Full Stack Developer","Database Administrator","Network Engineer","Technical Support Engineer"],
+"Infosys":["Full Stack Developer","Data Engineer","Salesforce Developer","Automation Test Engineer","Technical Writer"],
+"Accenture":["SAP Consultant","Salesforce Developer","Full Stack Developer","Security Engineer","Project Coordinator"],
+"Cognizant":["Full Stack Developer","Data Engineer","Automation Test Engineer","Salesforce Developer","Technical Support Engineer"],
+"Capgemini":["Full Stack Developer","SAP Consultant","Security Engineer","Automation Test Engineer","Data Engineer"],
+"Razorpay":["Full Stack Developer","Mobile App Developer","Product Analyst","Security Engineer","Customer Success Associate"],
+"Postman":["Technical Writer","Full Stack Developer","Product Analyst","UI/UX Designer","Customer Success Associate"],
+"Meesho":["Full Stack Developer","Mobile App Developer","Data Engineer","Digital Marketing Analyst","Product Analyst"],
+"Darwinbox":["Full Stack Developer","Customer Success Associate","Data Engineer","HR Associate","UI/UX Designer"],
+"Zenoti":["Mobile App Developer","Full Stack Developer","UI/UX Designer","Customer Success Associate","Automation Test Engineer"],
+"Swiggy":["Full Stack Developer","Mobile App Developer","Data Scientist","Product Analyst","Digital Marketing Analyst"],
+"CRED":["Machine Learning Engineer","Full Stack Developer","Security Engineer","UI/UX Designer","Product Analyst"],
+"Groww":["Full Stack Developer","Data Engineer","Mobile App Developer","Customer Success Associate","Software Engineer Trainee"],
+"Freshworks":["Full Stack Developer","Customer Success Associate","Site Reliability Engineer","Technical Writer","Automation Test Engineer"],
+"PhonePe":["Data Engineer","Security Engineer","Site Reliability Engineer","Mobile App Developer","Database Administrator"]
+};
+const NEWST={Swiggy:["Bengaluru","#FC8019","S",[8,6]],CRED:["Bengaluru","#111111","C",[5,3]],Groww:["Bengaluru","#00B386","G",[7,5]],Freshworks:["Chennai / Hyderabad","#F26B21","F",[9,6]],PhonePe:["Bengaluru / Pune","#5F259F","P",[7,5]]};
+Object.keys(NEWST).forEach(c=>{const n=NEWST[c];STARTUPS.push(c);LOGOS[c]={bg:n[1],fg:"#fff",t:n[2]};HIRE_BASE[c]=n[3];COMPANIES[c]={location:n[0],roles:{}};});
+const TIER={Amazon:3,Google:4,Microsoft:3.7,Deloitte:1.5,Wipro:1,TCS:.9,Infosys:1,Accenture:1,Cognizant:1,Capgemini:1,Razorpay:2.4,Postman:2.4,Meesho:2.2,Darwinbox:1.6,Zenoti:1.7,Swiggy:2.3,CRED:2.6,Groww:2.3,Freshworks:2,PhonePe:2.5};
+const bondOf=c=>c==="TCS"||c==="Deloitte"?"2 Years":c==="Wipro"?"1.5 Years":["Amazon","Infosys","Accenture","Cognizant","Capgemini"].includes(c)?"1 Year":"None";
+const hs=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h;};
+Object.keys(P).forEach(c=>P[c].forEach((r,i)=>{
+  const t=T[r];if(COMPANIES[c].roles[r])return;
+  const v=Math.round(t[0]*TIER[c]*2)/2,h=hs(c+r);
+  COMPANIES[c].roles[r]={jd:t[1],pkg:"₹"+v+" LPA",bond:bondOf(c)};
+  INTERN[c+"|"+r]=[Math.max(8000,Math.round(v*100000/12*.45/1000)*1000),6,TIER[c]>=2||i%2?"Full-time offer on good performance":"Selective conversion"];
+  STATUS[c+"|"+r]=[h%15,h%7===0?-(h%6+1):h%24+3];
+  if(!SKILLS[r])SKILLS[r]={req:t[2],extra:t[3]};if(!QUAL[r])QUAL[r]=t[4];if(!ROLE_NOTE[r])ROLE_NOTE[r]=t[5];
+}));
+
+// ---- storage helpers ----
+const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+
+// ---- admin edits (added / deleted roles) replayed on every load ----
+const edits=LS('spi_edits',[]);
+const applyEdit=e=>{if(!COMPANIES[e.c])return;if(e.op==='add')COMPANIES[e.c].roles[e.r]=e.d;else delete COMPANIES[e.c].roles[e.r];};
+edits.forEach(applyEdit);
+
+// ---- backend user table: only salted SHA-256 hashes, never plain passwords ----
+const ADMINS=[
+ {id:'spi_admin',name:'SPI Super Admin',title:'Super Admin',h:'fb0e5b57dbee1f0d2c95e7a6e138ae5b462a475af9164f493b91d6c235e39c51'},
+ {id:'placement_officer',name:'Placement Officer',title:'Placement Officer',h:'d7be843b430389968d60b4e0d574ee7476adabf26d77ed6b94a2eae1e9562ee9'}];
+const DEMO={id:'student@spi.com',name:'Demo Student',h:'86af9a6ea1bdcb21812cc602924189cbe9cca3f361e2850b129ea2d2fe00c280'};
+const users=()=>LS('spi_users',[]);
+let cur=null,am='student',reg=false,fails=0,lockUntil=0;
+const ad={open:false,tab:'ov',c:Object.keys(COMPANIES)[0]};
+const STAT=['Under review','Shortlisted','Interview','Offered','Rejected'];
+
+function renderStudentForm(){
+  const R=reg;
+  let h=`<span class='chip' style='display:inline-block;margin-bottom:6px'>🎓 Student portal</span><h2 class='at'>${R?'Create student account':'Student Sign In'}</h2><p class='meta'>${R?'Register with your email to browse drives and apply.':'Sign in to browse companies, packages and apply.'}</p>`;
+  h+=`<div class='auth-tabs' role='tablist' aria-label='Student authentication mode'><button type='button' class='auth-tab ${!R?'active':''}' data-st-mode='signin'>Sign in</button><button type='button' class='auth-tab ${R?'active':''}' data-st-mode='register'>Create account</button></div>`;
+  if(R)h+=`<label for='stName'>Full name</label><input id='stName' autocomplete='name' placeholder='Your full name'>`;
+  h+=`<label for='stEmail'>Email address</label><input id='stEmail' autocomplete='username' placeholder='you@example.com'><label for='stPass'>Password</label><input id='stPass' type='password' autocomplete='${R?'new-password':'current-password'}' placeholder='${R?'At least 8 chars (letters + numbers)':'Enter your password'}'>`;
+  if(R)h+=`<label for='stPass2'>Confirm password</label><input id='stPass2' type='password' autocomplete='new-password' placeholder='Re-enter password'>`;
+  h+=`<label class='shw'><input type='checkbox' id='stShow'> Show password</label><div id='stErr' class='aerr'></div><button type='button' class='apply abig' id='stSubmit'>${R?'Create Student Account':'Sign in to Student Portal'}</button>`;
+  $('studentFormBox').innerHTML=h;
+}
+function authRender(){
+  const A=am==='admin';
+  $('auth').classList.toggle('admin',A);
+  $('studentLoginPane').hidden=A;
+  $('adminLoginPane').hidden=!A;
+  $('goStudentLogin').classList.toggle('active',!A);
+  $('goStudentLogin').setAttribute('aria-selected',String(!A));
+  $('goAdminLogin').classList.toggle('active',A);
+  $('goAdminLogin').setAttribute('aria-selected',String(A));
+  if(!A){renderStudentForm();}
+  else{
+    if($('admErr'))$('admErr').textContent='';
+    if($('admPass'))$('admPass').type=$('admShow')&&$('admShow').checked?'text':'password';
+  }
+}
+const bad=err=>{if(++fails>=5){fails=0;lockUntil=Date.now()+30000;err('Too many attempts. Locked for 30 seconds.');}else err('Incorrect username or password.');};
+async function submitAuth(portal){
+  const A=(portal||am)==='admin';
+  const err=m=>{const el=$(A?'admErr':'stErr');if(el)el.textContent=m;};
+  const id=$(A?'admUser':'stEmail').value.trim().toLowerCase(),pw=$(A?'admPass':'stPass').value;
+  if(Date.now()<lockUntil)return err(`Too many attempts. Try again in ${Math.ceil((lockUntil-Date.now())/1000)} s.`);
+  if(!id||!pw)return err('Please fill in all fields.');
+  if(!(window.crypto&&crypto.subtle))return err('Secure hashing is not available in this browser.');
+  if(reg&&!A){
+    const nm=$('stName').value.trim();
+    if(!nm)return err('Please enter your name.');
+    if(!/^\S+@\S+\.\S+$/.test(id))return err('Please enter a valid email.');
+    if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))return err('Password needs 8+ characters with letters and numbers.');
+    if(pw!==$('stPass2').value)return err('Passwords do not match.');
+    if(id===DEMO.id||users().some(u=>u.id===id))return err('This email is already registered.');
+    const u={id,name:nm,joined:new Date().toLocaleDateString('en-IN'),h:await sha('SPI::'+id+'::'+pw)};
+    SV('spi_users',users().concat(u));return enter({id,name:nm,admin:false});
+  }
+  const h=await sha('SPI::'+id+'::'+pw);
+  if(A){const a=ADMINS.find(x=>x.id===id&&x.h===h);return a?enter({id:a.id,name:a.name,title:a.title,admin:true}):bad(err);}
+  const u=[DEMO].concat(users()).find(x=>x.id===id&&x.h===h);
+  return u?enter({id:u.id,name:u.name,admin:false}):bad(err);
+}
+function enter(u,quiet){
+  cur=u;try{sessionStorage.setItem('spi_s',JSON.stringify(u));}catch(e){}
+  document.body.classList.toggle('is-admin',!!u.admin);try{renderAll();}catch(e){}
+  $('auth').hidden=true;document.body.classList.remove('locked');
+  if(!quiet)try{location.hash=u.admin?'admin-home':'home';}catch(e){}
+  $('userBar').innerHTML=`<span>👤 <b>${esc(u.name)}</b> <span class='chip' style='padding:2px 10px;font-size:12px'>${u.admin?esc(u.title):'Student'}</span></span><span style='display:flex;gap:8px'>${u.admin?`<button class='ds-btn' id='aAdm'>🛡️ Admin panel</button>`:''}<button class='ds-btn' id='aOut'>Log out</button></span>`;
+}
+function logout(){
+  const wa=cur&&cur.admin;cur=null;ad.open=false;renderAdmin();am=wa?'admin':'student';document.body.classList.remove('is-admin');try{sessionStorage.removeItem('spi_s');}catch(e){}
+  if($('admPass'))$('admPass').value='';if($('admShow'))$('admShow').checked=false;if($('admErr'))$('admErr').textContent='';
+  document.body.classList.add('locked');$('auth').hidden=false;reg=false;authRender();
+  try{location.hash=wa?'admin-login':'student-login';}catch(e){}
+}
+
+// ---- admin panel ----
+const regOf=m=>{m=String(m).toLowerCase();if(m===DEMO.id)return 'Demo account';const x=users().find(y=>y.id===m);if(x&&x.joined)return x.joined;const a=(window.allApps?allApps():apps).filter(z=>String(z.mail).toLowerCase()===m);return x?(a.length?a[0].date+' (first application)':'Not recorded'):'Not registered';};
+function cdList(q0){
+  const q=String(q0!==undefined?q0:(ad.q||'')).toLowerCase(),g={};
+  (window.allApps?allApps():apps).forEach(a=>{const k=String(a.mail).toLowerCase();(g[k]=g[k]||{name:a.name,mail:a.mail,phone:a.phone,gap:a.gap,l:[]}).l.push(a);});
+  const L=Object.values(g).filter(c=>!q||(c.name+c.mail+c.l.map(a=>a.c+' '+a.r).join(' ')).toLowerCase().includes(q));
+  return L.length?L.map(c=>`<div class='pl-ri'><b>${esc(c.name)}</b> · ${esc(c.mail)}<br><span class='meta'>📞 ${esc(c.phone||'—')} · Career gap: ${esc(c.gap||'—')}<br>📝 No. of applications: <b>${c.l.length}</b></span>${c.l.map(a=>`<div style='margin-top:6px'>🏢 <b>${esc(a.c)}</b> · ${esc(a.r)} <span class='chip' style='padding:1px 8px;font-size:11px'>${esc(a.type||'—')}</span> <span class='meta'>Applied on: <b>${esc(a.date)}</b> · ${esc(a.status||STAT[0])} · ${esc(a.id)}</span></div>`).join('')}</div>`).join(''):`<p class='meta'>No candidates have applied yet.</p>`;
+}
+window.spiCdList=cdList;
+window.addEventListener('spi-remote',()=>{if(ad.open)renderAdmin();});
+function renderAdmin(){
+  const box=$('adminBox');
+  if(!ad.open||!cur||!cur.admin){box.hidden=true;return;}
+  box.hidden=false;
+  const cs=Object.keys(COMPANIES);let tot=0,open=0;
+  cs.forEach(c=>Object.keys(COMPANIES[c].roles).forEach(r=>{tot++;if(!st(c,r).expired)open++;}));
+  const tabs=[['ov','Overview'],['st','Students'],['cd','Candidates'],['ap','Applications'],['ro','Roles'],['rf','Referrals']].map(x=>`<button class='flt ${ad.tab===x[0]?'active':''}' data-at='${x[0]}'>${x[1]}</button>`).join('');
+  let b='';
+  if(ad.tab==='ov'){
+    b=`<div class='pk'><div>${[['Companies',cs.length],['Startups',STARTUPS.length],['Total roles',tot],['Applications',apps.length],['Student accounts',users().length+1],['Referral requests',LS('spi_refs',[]).length]].map(x=>`<div class='row'><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div></div><p class='note'>Applications and accounts are stored in this browser only (demo).</p>`;
+  }else if(ad.tab==='cd'){
+    b=`<p class='meta'>${(()=>{const A=window.allApps?allApps():apps;return new Set(A.map(a=>String(a.mail).toLowerCase())).size+' candidate(s) · '+A.length+' application(s)';})()}</p><input id='cdQ' placeholder='Search name, email, company or role' value='${esc(ad.q||'')}' style='width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;margin-bottom:10px'><div id='cdList'>${cdList()}</div>`;
+  }else if(ad.tab==='st'){
+    const sl=[{id:DEMO.id,name:DEMO.name,joined:'Demo account'}].concat(users());
+    const mine=u=>apps.filter(a=>String(a.mail).toLowerCase()===u.id||String(a.name).toLowerCase()===u.name.toLowerCase());
+    b=`<div class='table'><table><tr><th>#</th><th>Student</th><th>Email</th><th>Applied companies and roles</th></tr>${sl.map((u,i)=>{const m=mine(u);return `<tr><td>${i+1}</td><td>${esc(u.name)}</td><td>${esc(u.id)}</td><td>${m.length?m.map(a=>`${esc(a.c)} · ${esc(a.r)} (${esc(a.type||'—')})`).join('<br>'):'No applications yet'}</td></tr>`}).join('')}</table></div><p class='note'>${sl.length} student account(s) registered on SPI.com in this browser.</p>`;
+  }else if(ad.tab==='ap'){
+    b=apps.length?`<div class='table'><table><tr><th>ID</th><th>Student</th><th>Phone</th><th>Company</th><th>Role</th><th>Position type</th><th>Package</th><th>Applied on</th><th>Status</th><th></th></tr>${apps.map((a,i)=>`<tr><td>${esc(a.id)}</td><td>${esc(a.name)}<br><span class='reo' style='margin:0'>${esc(a.mail)}</span></td><td>${esc(a.phone||'—')}</td><td>${esc(a.c)}</td><td>${esc(a.r)}</td><td>${esc(a.type||'—')}</td><td>${esc(a.type==='Internship'&&INTERN[a.c+'|'+a.r]?'₹'+INTERN[a.c+'|'+a.r][0]+'/month':(((COMPANIES[a.c]||{}).roles||{})[a.r]||{}).pkg||'—')}</td><td>${esc(a.date)}</td><td><select data-as='${i}'>${STAT.map(s=>`<option ${(a.status||STAT[0])===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class='ds-btn' data-ad='${i}'>🗑</button></td></tr>`).join('')}</table></div>`:`<p class='meta'>No applications yet.</p>`;
+  }else if(ad.tab==='rf'){
+    const rl=LS('spi_refs',[]);
+    b=rl.length?`<div class='table'><table><tr><th>Candidate</th><th>Role</th><th>Company</th><th>Via</th><th>Date</th><th></th></tr>${rl.map((x,i)=>`<tr><td>${esc(x.from)}</td><td>${esc(x.role)}</td><td>${esc(x.company)}</td><td>${esc(x.toName)} (${esc(x.to)})</td><td>${esc(x.date)}</td><td><button class='ds-btn' data-rfd='${i}'>🗑</button></td></tr>`).join('')}</table></div>`:`<p class='meta'>No referrals yet.</p>`;
+    b+=`<p class='note'>Make a new referral from the Placements &amp; Referrals page.</p>`;
+  }else{
+    const rs=COMPANIES[ad.c].roles;
+    b=`<select id='adC'>${cs.map(c=>`<option ${c===ad.c?'selected':''}>${esc(c)}</option>`).join('')}</select><div class='table'><table><tr><th>Role</th><th>Package</th><th>Bond</th><th></th></tr>${Object.keys(rs).map(r=>`<tr><td>${esc(r)}</td><td>${esc(rs[r].pkg)}</td><td>${esc(rs[r].bond)}</td><td><button class='ds-btn' data-rd='${esc(r)}'>Delete</button></td></tr>`).join('')}</table></div><div class='sk-h'>Add a role to ${esc(ad.c)}</div><label>Role name</label><input id='adR'><label>Package (e.g. ₹6 LPA)</label><input id='adP'><label>Bond</label><input id='adB' value='None'><label>Job description</label><input id='adJ'><div id='adE' style='color:#b42318;font-size:13px;min-height:18px'></div><button class='apply' data-radd='1'>Add role</button>`;
+  }
+  $('adminIn').innerHTML=`<div class='ds-bar'><span class='ds-url'>🛡️ SPI.com admin · ${esc(cur.name)}</span><button class='ds-btn' data-aclose='1'>✕</button></div><div class='ds-body'><div class='filters'>${tabs}</div>${b}</div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest)return;let b;
+  if((b=t.closest('[data-auth-portal]'))){
+    const nxt=b.dataset.authPortal;am=nxt==='admin'?'admin':'student';reg=false;
+    if($('stErr'))$('stErr').textContent='';if($('admErr'))$('admErr').textContent='';
+    try{location.hash=am==='admin'?'admin-login':'student-login';}catch(x){}
+    authRender();return;
+  }
+  if((b=t.closest('[data-st-mode]'))){reg=b.dataset.stMode==='register';renderStudentForm();return;}
+  if(t.id==='stSubmit'){submitAuth('student');return;}
+  if(t.id==='admSubmit'){submitAuth('admin');return;}
+  if(t.id==='aOut'){logout();return;}
+  if(t.id==='aAdm'){ad.open=true;renderAdmin();return;}
+  if(!ad.open)return;
+  if(t.id==='adminBox'||t.closest('[data-aclose]')){ad.open=false;renderAdmin();return;}
+  if((b=t.closest('[data-at]'))){ad.tab=b.dataset.at;renderAdmin();return;}
+  if((b=t.closest('[data-ad]'))){apps.splice(+b.dataset.ad,1);SV('apps',apps);syncApplied();renderAdmin();renderPanel();return;}
+  if((b=t.closest('[data-rfd]'))){const rl=LS('spi_refs',[]);rl.splice(+b.dataset.rfd,1);SV('spi_refs',rl);renderAdmin();return;}
+  if((b=t.closest('[data-rd]'))){
+    if(Object.keys(COMPANIES[ad.c].roles).length<=1)return;
+    const ev={op:'del',c:ad.c,r:b.dataset.rd};edits.push(ev);SV('spi_edits',edits);applyEdit(ev);renderAdmin();renderAll();return;}
+  if(t.closest('[data-radd]')){
+    const r=$('adR').value.trim(),p=$('adP').value.trim(),bd=$('adB').value.trim()||'None',j=$('adJ').value.trim();
+    if(!r||!p||!j){$('adE').textContent='Please fill in role, package and description.';return;}
+    if(COMPANIES[ad.c].roles[r]){$('adE').textContent='That role already exists.';return;}
+    const ev={op:'add',c:ad.c,r,d:{jd:j,pkg:p,bond:bd}};edits.push(ev);SV('spi_edits',edits);applyEdit(ev);renderAdmin();renderAll();}
+});
+document.addEventListener('input',e=>{if(e.target.id==='cdQ'){ad.q=e.target.value;$('cdList').innerHTML=cdList();}});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='stShow'){['stPass','stPass2'].forEach(i=>{if($(i))$(i).type=t.checked?'text':'password';});return;}
+  if(t.id==='admShow'){if($('admPass'))$('admPass').type=t.checked?'text':'password';return;}
+  if(t.id==='adC'){ad.c=t.value;renderAdmin();return;}
+  if(t.dataset&&t.dataset.as!==undefined){apps[+t.dataset.as].status=t.value;SV('apps',apps);}
+});
+$('studentLoginPane').addEventListener('keydown',e=>{if(e.key==='Enter')submitAuth('student');});
+$('adminLoginPane').addEventListener('keydown',e=>{if(e.key==='Enter')submitAuth('admin');});
+
+// ---- patch "My applications" so students see the status the admin sets ----
+const _rd=renderDemo;
+renderDemo=function(){_rd();if(ds.open&&ds.view==='mine'){document.querySelectorAll('#dsBody .ds-role').forEach((el,i)=>{const a=apps.slice().reverse()[i],p=el.querySelector('.pill');if(a&&p){p.textContent=a.status||STAT[0];p.className='pill '+(a.status==='Rejected'?'expired':'open');}});}};
+
+// ---- start up ----
+function route(){
+  const wa=location.hash.slice(1)==='admin-login';
+  if(cur&&!(wa&&!cur.admin)){$('auth').hidden=true;document.body.classList.remove('locked');return;}
+  am=wa?'admin':'student';reg=false;document.body.classList.add('locked');$('auth').hidden=false;authRender();
+}
+window.addEventListener('hashchange',route);
+try{const s=JSON.parse(sessionStorage.getItem('spi_s'));if(s&&(!s.admin||ADMINS.some(a=>a.id===s.id)))enter(s,1);}catch(e){}
+route();
+})();
+
+// ===== Placements & Referrals page (separate view: #placements) =====
+(function(){
+const COLS="student_id|student_name|age|gender|state|city_tier|college_tier|branch|degree|cgpa|backlog_history|attendance_percentage|primary_language|DSA_problems_solved|GitHub_repos|hackathons_participated|development_projects_count|AI_ML_projects|internships_completed|resume_score|communication_skills|aptitude_score|mock_interview_score|sleep_hours|screen_time|gaming_hours|study_hours_daily|stress_level|burnout_score|gym_frequency|family_income_lpa|self_learning_hours|motivation_level|placement_status|company_type|company_joined|job_role|position|work_mode|salary_lpa|interview_rounds_cleared|offer_count|joining_delay_months|layoffs_risk_score|AI_tool_usage_frequency|prompt_engineering_skill|AI_fear_score|adaptability_score".split('|');
+const ORIG=COLS.filter(k=>k!=='student_id'&&k!=='student_name'&&k!=='company_joined'&&k!=='job_role'&&k!=='position');
+const NAMES=["Rohan Sharma","Karthik Subramanian","Ananya Verma","Aditya Patil","Debjani Banerjee","Vikas Yadav","Meghana Gowda","Hetal Patel","Manjunath Naik","Harsh Malhotra","Suresh Hegde"];
+const JOINED=["Razorpay","Microsoft","Postman","Google","Meesho","CRED","Infosys","Deloitte","Wipro","Groww","TCS"];
+const ROLES=["Security Engineer","Machine Learning Engineer","Full Stack Developer","Site Reliability Engineer","Data Engineer","Machine Learning Engineer","Full Stack Developer","Salesforce Developer","Full Stack Developer","Data Engineer","Full Stack Developer"];
+const POS=["Associate Engineer","Software Engineer I","Software Engineer I","Associate Engineer","Software Engineer I","Software Engineer I","Specialist Engineer","Analyst","Project Engineer","Software Engineer I","Systems Engineer"];
+const RAW=`22|Male|Karnataka|1|2|Computer Science|MCA|6.71|3|75.5|C++|656|10|2|5|0|1|55|97|100||5.7|7.7|1.5|8|71|34|0|5|2.7|60|Placed|Startup|Remote|17.36|4|1|2|62|55|55|19|81
+20|Male|Tamil Nadu|2|3|AI & DS|BTech|6.14|0|84.4|Rust|619|16|1|7|1|6|100|64|97|80|5.3|8.2|0.1|5.7|52|58|6|2.47|4.3|82|Placed|MNC|Onsite|18.22|3|3|0|55|66|52|54|76
+23|Female|Uttar Pradesh|3|2|Computer Science|BTech|7.11|0|80.6|Java|674|30|3|10|5|3|100|93|83|81|4.9|8.3|0|7.2|47|50|5|3.65|3.5|50|Placed|Startup|Remote|22.08|1|3|1|79|69|67|49|34
+25|Male|Maharashtra|2|3|Civil|BTech|7.41|0|69.2|Rust|637|15|3|7|5|3|87|100|96|100|6.4|8.7|2.4|7.7|47|41|2|4.4|3.7|67|Placed|Product-Based|Remote|20.87|2|1|2|44|44|65|61|46
+25|Female|West Bengal|3|3|Civil|BE|8.29|0|76.6|Java|986|12|0|2|1|1|68|100|84|68|4.8|6.9|3.6|10.2|40|68|2|12.11|4.9|66|Placed|Startup|Onsite|20.57|5|3|5|23|57|67|71|44
+24|Male|Uttar Pradesh|3|3|Electronics|BE|6.9|0|80.1|Python|686|8|0|6|3|3|93|87|86|70|5.5|7.3|3.6|7.5|32|55|1|12.41|3.6|76|Placed|Startup|Hybrid|17.63|5|2|1|24|66|65|45|78
+21|Female|Karnataka|2|3|Computer Science|BE|7.66|3|90.1|Java|792|15|2|8|3|5|100|88|63|72|3.5|7.8|3.7|5.9|15|86|1|4.14|6.7|64|Placed|Service-Based|Hybrid|23.14|2|2|5|30|78|80|52|89
+24|Female|Gujarat|2|3|Computer Science|MCA|5.98|0|78|JavaScript|531|14|4|5|0|2|100|100|84|96|5.1|7.3|0.2|8.7|65|44|3|15.93|2.3|100|Placed|MNC|Hybrid|11.43|5|3|0|5|65|40|40|57
+20|Male|Karnataka|2|3|Civil|BE|6.7|0|62.6|Rust|575|35|1|10|7|5|100|76|78|77|5.4|11|1.3|6.1|54|12|4|2.97|3.8|87|Placed|Service-Based|Onsite|20.7|1|3|4|46|66|100|62|72
+23|Male|Delhi|3|3|AI & DS|BTech|6.99|0|86.6|Java|771|11|2|3|1|3|84|86|65|83|6|6.4|1.9|8|38|64|0|2.48|4.8|61|Placed|Startup|Hybrid|19.05|1|1|5|0|87|49|45|70
+21|Male|Karnataka|2|2|Information Technology|BTech|7.47|0|70.4|JavaScript|683|13|3|4|0|1|75|80|100|96|7.9|5.8|3.2|6.4|64|28|5|16.42|1.3|72|Placed|Service-Based|Hybrid|16.43|5|3|0|50|57|72|32|86`;
+const ST=RAW.split('\n').map((r,i)=>{const f=r.split('|'),o={student_id:'EP'+(101+i),student_name:NAMES[i]};ORIG.forEach((k,j)=>{o[k]=f[j]!==''&&!isNaN(f[j])?+f[j]:f[j];});o.company_joined=JOINED[i];o.job_role=ROLES[i];o.position=POS[i];return o;});
+ST.forEach(s=>{s.placement_type='Full-time';s.year=2026;s.src='data';s.placement_status='Placed';s.stipend=null;});
+(function(){
+ let seed=2026;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,pk=a=>a[Math.floor(rnd()*a.length)];
+ const MF=["Aarav","Vihaan","Aditya","Arjun","Rahul","Sai","Kiran","Nikhil","Pranav","Ishaan","Varun","Rohit","Siddharth","Tarun","Yash","Karan","Mohit","Akash","Dev","Rakesh"];
+ const FF=["Ananya","Diya","Priya","Sneha","Kavya","Ishita","Meera","Pooja","Riya","Nisha","Divya","Aishwarya","Sanya","Lakshmi","Tanvi","Shruti","Neha","Bhavana","Swathi","Harini"];
+ const LN=["Reddy","Iyer","Nair","Gupta","Singh","Khan","Das","Mishra","Joshi","Kulkarni","Menon","Chowdhury","Rao","Pillai","Bose","Kapoor","Shetty","Naidu","Thakur","Jain"];
+ const STS=["Telangana","Karnataka","Tamil Nadu","Maharashtra","Andhra Pradesh","Kerala","Delhi","Gujarat","Uttar Pradesh","West Bengal","Rajasthan","Punjab"];
+ const BR=["Computer Science","Information Technology","AI & DS","Electronics","Mechanical","Civil","Electrical"],DG=["BTech","BE","MCA","BTech"];
+ const POSF={"Startup":["Software Engineer I","Associate Engineer","Analyst"],"MNC":["Analyst","Associate Consultant","Software Engineer I"],"Product-Based":["SDE I","Software Engineer I","Associate Engineer"],"Service-Based":["Systems Engineer","Associate Engineer","Project Engineer"]};
+ const used=new Set(ST.map(s=>s.student_name));let n=112;
+ const ctype=c=>STARTUPS.includes(c)?"Startup":["TCS","Wipro","Infosys","Cognizant","Capgemini","Accenture"].includes(c)?"Service-Based":c==="Deloitte"?"MNC":"Product-Based";
+ Object.keys(COMPANIES).forEach(c=>{
+  const have=ST.filter(s=>s.company_joined===c).length,roles=Object.keys(COMPANIES[c].roles);
+  (have?["Internship","Full-time","Internship + Full-time"]:["Full-time","Internship","Internship + Full-time","Internship"]).forEach(t=>{
+   const g=rnd()<.5?"Male":"Female";let nm;do{nm=pk(g==="Male"?MF:FF)+" "+pk(LN);}while(used.has(nm));used.add(nm);
+   const r=pk(roles),m=String(COMPANIES[c].roles[r].pkg).match(/\d+(\.\d+)?/),lpa=m?+m[0]:4,iv=INTERN[c+"|"+r],ty=ctype(c),ft=t!=="Internship",it=t!=="Full-time",ps=pk(POSF[ty]);
+   ST.push({student_id:"EP"+(n++),student_name:nm,gender:g,age:21+Math.floor(rnd()*4),state:pk(STS),degree:pk(DG),branch:pk(BR),cgpa:+(6.5+rnd()*2.7).toFixed(2),company_joined:c,company_type:ty,placement_type:t,job_role:r,position:t==="Internship"?"Intern":it?"Intern → "+ps:ps,salary_lpa:ft?lpa:null,stipend:it?((iv&&iv[0])||15000):null,work_mode:pk(["Onsite","Hybrid","Remote"]),year:2026,placement_status:"Placed",src:"sample"});
+  });
+ });
+})();
+const BASE=ST.slice();
+const G=[["Profile","age,gender,state,city_tier,college_tier,family_income_lpa"],["Academics","branch,degree,cgpa,backlog_history,attendance_percentage"],["Skills","primary_language,DSA_problems_solved,GitHub_repos,hackathons_participated,development_projects_count,AI_ML_projects,internships_completed"],["Readiness","resume_score,communication_skills,aptitude_score,mock_interview_score"],["Wellbeing","sleep_hours,screen_time,gaming_hours,study_hours_daily,stress_level,burnout_score,gym_frequency,self_learning_hours,motivation_level"],["Placement","placement_status,company_type,company_joined,job_role,position,work_mode,salary_lpa,interview_rounds_cleared,offer_count,joining_delay_months,layoffs_risk_score"],["AI and adaptability","AI_tool_usage_frequency,prompt_engineering_skill,AI_fear_score,adaptability_score"]];
+const TC={"Startup":"#2563eb","MNC":"#2563eb","Service-Based":"#0891b2","Product-Based":"#1e40af"};
+const lab=k=>k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+const val=v=>v===''||v==null?'—':esc(String(v));
+const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const me=()=>{try{return JSON.parse(sessionStorage.getItem('spi_s'))||{}}catch(e){return {}}};
+const P=$('plc');let pv='list',pf='All',pt='All',pc='All',pRole='All',pStream='All',pPkg='All',pq='',tgt=null;
+const ref=document.createElement('div');ref.id='refBox';ref.className='overlay';ref.hidden=true;document.body.appendChild(ref);
+
+const G2=[["Profile","gender,age,state,degree,branch,cgpa"],["Placement","placement_status,company_type,company_joined,placement_type,job_role,position,work_mode,year"]];
+const stp=s=>s.stipend?'₹'+Number(s.stipend).toLocaleString('en-IN')+'/month':'';
+function rebuild(){
+  const ns=LSg('spi_pl26_ns',0);
+  ST.length=0;BASE.filter(s=>!(ns&&s.src==='sample')).concat(LSg('spi_pl26',[])).forEach(x=>ST.push(x));
+}
+function listHtml(){
+  const S=filt();
+  if(!S.length)return `<p class='meta'>No placed students match.</p>`;
+  if(pv==='list')return `<p class='meta'>Showing ${S.length} of ${ST.length} placed students</p>`+listView(S);
+  if(pv==='table'){const TC2=['student_id','student_name','company_joined','company_type','placement_type','job_role','position','package','work_mode','state','degree','branch','cgpa','gender','year'];
+   return `<div class='table'><table class='pl-tbl'><tr>${TC2.map(k=>`<th>${k==='package'?'Package / stipend':lab(k)}</th>`).join('')}</tr>${S.map(s=>`<tr>${TC2.map(k=>`<td>${k==='package'?esc([stp(s),s.salary_lpa!=null?'₹'+s.salary_lpa+' LPA':''].filter(Boolean).join(' → ')||'—'):val(s[k])}</td>`).join('')}</tr>`).join('')}</table></div>`;}
+  return `<div class='pl-grid'>${S.map(s=>{const i=ST.indexOf(s),c=TC[s.company_type],full=s.DSA_problems_solved!==undefined;
+   return `<div class='pl-card'><div class='pl-top'><div class='pl-av' style='background:${c}'>${esc(s.student_name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div><div><div class='pl-nm'>${esc(s.student_name)}</div><div class='pl-id'>${s.student_id} · ${esc(s.degree)} ${esc(s.branch)}</div></div><div class='pl-sal'>${s.salary_lpa!=null?`₹${s.salary_lpa}<small> LPA</small>`:`₹${Number(s.stipend).toLocaleString('en-IN')}<small> /mo</small>`}</div></div>
+<div><span class='pl-chip' style='background:${c}'>${esc(s.company_type)}</span> <span class='pl-chip' style='background:#0b3a9e'>${esc(s.placement_type)}</span> <b>${esc(s.company_joined)}</b> · ${esc(s.work_mode)}</div>
+<div class='pl-role'><span style='color:var(--text)'>💼 <b>${esc(s.job_role)}</b></span><span>${esc(s.position)}</span></div>
+${s.stipend&&s.salary_lpa!=null?`<div class='pl-id'>Internship stipend ${stp(s)}</div>`:''}
+<div class='pl-m'>${full?`<span><b>${s.cgpa}</b>CGPA</span><span><b>${s.DSA_problems_solved}</b>DSA</span><span><b>${s.internships_completed}</b>Interns</span><span><b>${s.offer_count}</b>Offers</span>`:`<span><b>${s.cgpa}</b>CGPA</span><span><b>${s.age}</b>Age</span><span><b>${s.year}</b>Batch</span><span><b>${esc(s.gender)}</b>Gender</span>`}</div>
+<details><summary>View all data</summary>${(full?G:G2).map(g=>`<div class='pl-g'>${g[0]}</div><div class='pl-kv'>${g[1].split(',').map(k=>`<div><span>${lab(k)}</span><b>${val(s[k])}</b></div>`).join('')}</div>`).join('')}</details>
+${me().admin?`<button class='apply' data-ref='${i}'>🤝 Refer a candidate</button>${s.src==='admin'?` <button class='ds-btn' data-pdel='${esc(s.student_id)}'>🗑 Remove</button>`:''}`:''}</div>`;}).join('')}</div>`;
+}
+function mineHtml(){
+  if(!me().admin)return '';
+  const m=LSg('spi_refs',[]);
+  return `<div class='pl-ref'><h3>Referrals made</h3>${m.length?m.map(r=>`<div class='pl-ri'><b>${esc(r.from)}</b> referred for ${esc(r.role)} at ${esc(r.company)} · via ${esc(r.toName)} (${esc(r.to)})<br><span class='meta'>${esc(r.date)} · ${esc(r.status)}</span><br>${esc(r.msg)}</div>`).join(''):`<p class='meta'>No referrals made yet.</p>`}</div>`;
+}
+const PK=[['lt5','Under 5 LPA'],['5-10','5 to 10 LPA'],['10-20','10 to 20 LPA'],['20+','20 LPA and above'],['st-lt','Stipend under ₹20K/month'],['st-gt','Stipend ₹20K/month and above']];
+const pkgOk=(s,k)=>{if(k==='All')return true;const l=s.salary_lpa,m=s.stipend;
+  if(k==='lt5')return l!=null&&l<5;if(k==='5-10')return l!=null&&l>=5&&l<10;if(k==='10-20')return l!=null&&l>=10&&l<20;if(k==='20+')return l!=null&&l>=20;
+  if(k==='st-lt')return m!=null&&m<20000;if(k==='st-gt')return m!=null&&m>=20000;return true;};
+const pkgTxt=s=>[s.salary_lpa!=null?'₹'+s.salary_lpa+' LPA':'',stp(s)].filter(Boolean).join(' + ');
+const filt=()=>ST.filter(s=>(pf==='All'||s.company_type===pf)&&(pt==='All'||(pt==='Full-time'?s.placement_type!=='Internship':s.placement_type!=='Full-time'))&&(pc==='All'||s.company_joined===pc)&&(pRole==='All'||s.job_role===pRole)&&(pStream==='All'||s.branch===pStream)&&pkgOk(s,pPkg)&&(!pq||[s.student_name,s.company_joined,s.student_id,s.branch,s.job_role,s.position,pkgTxt(s)].join(' ').toLowerCase().includes(pq)));
+function listView(S){
+  const A=me().admin;
+  return `<div class='table'><table class='pl-tbl pl-list'><tr><th>#</th><th>Student</th><th>Company</th><th>Role</th><th>Position</th><th>Offer type</th><th>Package / stipend</th><th>Stream</th><th>CGPA</th>${A?'<th></th>':''}</tr>${S.map((s,n)=>`<tr><td>${n+1}</td><td><b>${esc(s.student_name)}</b><br><span class='meta' style='margin:0'>${esc(s.student_id)}</span></td><td>${esc(s.company_joined)}<br><span class='meta' style='margin:0'>${esc(s.company_type)}</span></td><td>${esc(s.job_role)}</td><td>${esc(s.position)}</td><td>${esc(s.placement_type)}</td><td><b>${esc(pkgTxt(s)||'—')}</b></td><td>${esc(s.branch)}</td><td>${val(s.cgpa)}</td>${A?`<td><button class='ds-btn' data-ref='${ST.indexOf(s)}'>🤝 Refer</button></td>`:''}</tr>`).join('')}</table></div>`;
+}
+function plcRender(){
+  rebuild();
+  const F=ST.filter(s=>s.salary_lpa!=null),avg=F.length?(F.reduce((a,s)=>a+s.salary_lpa,0)/F.length).toFixed(1):'0',hi=F.length?Math.max(...F.map(s=>s.salary_lpa)):0;
+  const ns=LSg('spi_pl26_ns',0),uq=a=>Array.from(new Set(a)).sort();
+  const sel=(id,all,opts,v)=>`<select id='${id}'><option value='All'>${all}</option>${opts.map(o=>`<option value='${esc(o[0])}' ${v===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  P.innerHTML=`<div class='pl-hero'><h2>Placements 2026 &amp; Referrals</h2><p>Students placed in 2026 across all companies, including internships.${me().admin?' Admins can refer new candidates.':''}</p><div class='pl-stats'><div><b>${ST.length}</b>Placed students</div><div><b>${ST.filter(s=>s.placement_type!=='Internship').length}</b>Full-time offers</div><div><b>${ST.filter(s=>s.placement_type!=='Full-time').length}</b>Internships</div><div><b>₹${avg}</b>Average LPA</div><div><b>₹${hi}</b>Highest LPA</div><div><b>${new Set(ST.map(s=>s.company_joined)).size}</b>Companies</div></div></div>
+<div class='pl-bar'>${['All','Startup','MNC','Product-Based','Service-Based'].map(t=>`<button class='flt ${pf===t?'active':''}' data-pf='${t}'>${t}</button>`).join('')}</div>
+<div class='pl-bar'>${['All','Full-time','Internship'].map(t=>`<button class='flt ${pt===t?'active':''}' data-pt='${t}'>${t==='All'?'All offers':t}</button>`).join('')}</div>
+<div class='pl-filters'>${sel('plC','All companies',Object.keys(COMPANIES).map(c=>[c,c]),pc)}${sel('plR','All roles',uq(ST.map(s=>s.job_role)).map(r=>[r,r]),pRole)}${sel('plT','All streams',uq(ST.map(s=>s.branch)).map(r=>[r,r]),pStream)}${sel('plK','All packages',PK,pPkg)}<input id='plS' placeholder='Search role, company, package or stream' value='${esc(pq)}'></div>
+<div class='pl-bar'>${[['list','List'],['cards','Cards'],['table','All columns']].map(v=>`<button class='flt ${pv===v[0]?'active':''}' data-pv='${v[0]}'>${v[1]}</button>`).join('')}<button class='ds-btn' data-pclr='1'>Clear filters</button></div>
+${me().admin?`<div class='pl-bar'><button class='apply' data-addrec='1'>➕ Add placement records</button><button class='ds-btn' data-nosample='1'>${ns?'Show sample records':'Remove sample records'}</button></div>`:''}
+<div id='plList'>${listHtml()}</div><p class='note'>Records marked as sample are demo data. Admins can add the real 2026 placed students with Add placement records.</p>${mineHtml()}`;
+}
+function openRef(i){
+  if(!me().admin)return;tgt=ST[i];const rs=Object.keys((COMPANIES[tgt.company_joined]||{roles:{}}).roles);
+  ref.hidden=false;
+  ref.innerHTML=`<div class='ds'><div class='ds-bar'><span class='ds-url'>🤝 Refer a candidate</span><button class='ds-btn' data-rc='1'>✕</button></div><div class='ds-body'><p class='meta'>Refer a new candidate through <b>${esc(tgt.student_name)}</b> (${tgt.student_id}), placed at <b>${esc(tgt.company_joined)}</b>.</p><label>Candidate name</label><input id='rfN' value=''><label>Role to refer for</label><select id='rfR'>${rs.map(r=>`<option ${r===tgt.job_role?'selected':''}>${esc(r)}</option>`).join('')}</select><label>Message</label><textarea id='rfM' rows='3' placeholder='Candidate skills, projects and why they fit.'></textarea><div id='rfE' style='color:#b42318;font-size:13px;min-height:18px'></div><button class='apply' data-rs='1'>Send request</button></div></div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t.closest)return;let b;
+  if((b=t.closest('[data-pf]'))){pf=b.dataset.pf;plcRender();return;}
+  if((b=t.closest('[data-pv]'))){pv=b.dataset.pv;plcRender();return;}
+  if((b=t.closest('[data-ref]'))){openRef(+b.dataset.ref);return;}
+  if(t.id==='refBox'||t.closest('[data-rc]')){ref.hidden=true;return;}
+  if(t.closest('[data-rs]')&&me().admin){
+    const n=$('rfN').value.trim(),m=$('rfM').value.trim();
+    if(!n||!m){$('rfE').textContent='Please add the candidate name and a short note.';return;}
+    const all=LSg('spi_refs',[]);
+    all.push({id:'REF'+(all.length+1),by:me().id,from:n,to:tgt.student_id,toName:tgt.student_name,company:tgt.company_joined,role:$('rfR').value,msg:m,date:new Date().toLocaleDateString('en-IN'),status:'Sent'});
+    try{localStorage.setItem('spi_refs',JSON.stringify(all));}catch(x){}
+    ref.hidden=true;plcRender();
+  }
+});
+document.addEventListener('input',e=>{if(e.target.id==='plS'){pq=e.target.value.trim().toLowerCase();$('plList').innerHTML=listHtml();}});
+const addB=document.createElement('div');addB.id='addBox';addB.className='overlay';addB.hidden=true;document.body.appendChild(addB);
+function openAdd(){
+  addB.hidden=false;
+  addB.innerHTML=`<div class='ds'><div class='ds-bar'><span class='ds-url'>➕ Add 2026 placement records</span><button class='ds-btn' data-adc='1'>✕</button></div><div class='ds-body'><label>Student name</label><input id='adN'><label>Company</label><select id='adC2'>${Object.keys(COMPANIES).map(c=>`<option>${esc(c)}</option>`).join('')}</select><label>Role</label><input id='adR2'><label>Position</label><input id='adP2' placeholder='e.g. Software Engineer I'><label>Placement type</label><select id='adT2'><option>Full-time</option><option>Internship</option><option>Internship + Full-time</option></select><label>Package in LPA (full-time) or stipend per month (internship)</label><input id='adV2' placeholder='e.g. 12 or 25000'><label>State</label><input id='adS2'><label>Degree and branch</label><input id='adB2' placeholder='BTech Computer Science'><label>CGPA</label><input id='adG2'><div id='adE2' style='color:#b42318;font-size:13px;min-height:18px'></div><button class='apply' data-ads='1'>Add record</button><hr style='border:none;border-top:1px solid var(--line);margin:16px 0'><label>Or paste CSV: name,company,role,position,type,value,state,degree branch,cgpa</label><textarea id='adCsv' rows='4' style='width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit'></textarea><div id='adE3' style='color:#b42318;font-size:13px;min-height:18px'></div><button class='apply' data-adi='1'>Import CSV</button></div></div>`;
+}
+function mkRec(nm,c,r,p,t,v,st,br,g){
+  const x=+String(v).replace(/[^0-9.]/g,''),all=LSg('spi_pl26',[]),parts=String(br).trim().split(/\s+/),dg=parts.shift()||'';
+  return {student_id:'EP'+(2001+all.length),student_name:nm,gender:'—',age:'—',state:st||'—',degree:dg||'—',branch:parts.join(' ')||'—',cgpa:g?+g:'—',company_joined:c,company_type:STARTUPS.includes(c)?'Startup':['TCS','Wipro','Infosys','Cognizant','Capgemini','Accenture'].includes(c)?'Service-Based':c==='Deloitte'?'MNC':'Product-Based',placement_type:t,job_role:r,position:p||(t==='Internship'?'Intern':'—'),salary_lpa:t!=='Internship'?x:null,stipend:t!=='Full-time'&&t!=='Internship + Full-time'?x:null,work_mode:'—',year:2026,placement_status:'Placed',src:'admin'};
+}
+function saveRecs(list){const all=LSg('spi_pl26',[]);list.forEach(x=>{x.student_id='EP'+(2001+all.length);all.push(x);});try{localStorage.setItem('spi_pl26',JSON.stringify(all));}catch(e){}}
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t.closest)return;let b;
+  if((b=t.closest('[data-pt]'))){pt=b.dataset.pt;plcRender();return;}
+  if(t.closest('[data-pclr]')){pf=pt=pc=pRole=pStream=pPkg='All';pq='';plcRender();return;}
+  if(!me().admin)return;
+  if(t.closest('[data-addrec]')){openAdd();return;}
+  if(t.id==='addBox'||t.closest('[data-adc]')){addB.hidden=true;return;}
+  if(t.closest('[data-nosample]')){try{localStorage.setItem('spi_pl26_ns',JSON.stringify(LSg('spi_pl26_ns',0)?0:1));}catch(x){}plcRender();return;}
+  if((b=t.closest('[data-pdel]'))){try{localStorage.setItem('spi_pl26',JSON.stringify(LSg('spi_pl26',[]).filter(x=>x.student_id!==b.dataset.pdel)));}catch(x){}plcRender();return;}
+  if(t.closest('[data-ads]')){
+    const nm=$('adN').value.trim(),r=$('adR2').value.trim(),v=$('adV2').value.trim();
+    if(!nm||!r||!v||isNaN(+v.replace(/[^0-9.]/g,''))){$('adE2').textContent='Please add name, role and a numeric package or stipend.';return;}
+    saveRecs([mkRec(nm,$('adC2').value,r,$('adP2').value.trim(),$('adT2').value,v,$('adS2').value.trim(),$('adB2').value,$('adG2').value.trim())]);
+    addB.hidden=true;plcRender();return;}
+  if(t.closest('[data-adi]')){
+    const rows=$('adCsv').value.split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(r=>r.length>=6&&r[0]);
+    const ok=rows.filter(r=>COMPANIES[r[1]]&&['Full-time','Internship','Internship + Full-time'].includes(r[4])&&!isNaN(+String(r[5]).replace(/[^0-9.]/g,'')));
+    if(!ok.length){$('adE3').textContent='No valid rows. Use a company from the portal and type Full-time, Internship or Internship + Full-time.';return;}
+    saveRecs(ok.map(r=>mkRec(r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8])));
+    addB.hidden=true;plcRender();}
+});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='plC'){pc=v;plcRender();}else if(i==='plR'){pRole=v;plcRender();}else if(i==='plT'){pStream=v;plcRender();}else if(i==='plK'){pPkg=v;plcRender();}});
+function pRoute(){
+  const on=location.hash.slice(1)==='placements';
+  document.body.classList.toggle('plc-view',on);P.hidden=!on;
+  document.querySelectorAll('#navBar a').forEach(a=>a.classList.toggle('on',(a.getAttribute('href')==='#placements')===on));
+  if(on)plcRender();
+}
+window.addEventListener('hashchange',pRoute);pRoute();
+})();
+
+// ===== Candidates page (#candidates, admin only) + shared application sync =====
+(function(){
+const CP=document.getElementById('cdp');let q='',rem={};
+const isAdmin=()=>{try{return !!JSON.parse(sessionStorage.getItem('spi_s')).admin}catch(e){return false}};
+window.allApps=()=>{const m=new Map();apps.forEach(a=>m.set(a.id,a));Object.keys(rem).forEach(k=>{if(!m.has(k))m.set(k,rem[k]);});return Array.from(m.values());};
+function render(){
+  if(!isAdmin()){CP.innerHTML=`<p class='meta'>This page is for admins only.</p>`;return;}
+  const A=allApps();
+  CP.innerHTML=`<div class='pl-hero'><h2>Candidates</h2><p>Students who applied for jobs and internships on SPI.com.</p><div class='pl-stats'><div><b>${new Set(A.map(a=>String(a.mail).toLowerCase())).size}</b>Candidates</div><div><b>${A.length}</b>Applications</div><div><b>${new Set(A.map(a=>a.c)).size}</b>Companies applied</div></div></div><input id='cdpQ' placeholder='Search name, email, company or role' value='${esc(q)}' style='width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin-bottom:12px'><div id='cdpList'>${spiCdList(q)}</div>`;
+}
+document.addEventListener('input',e=>{if(e.target.id==='cdpQ'){q=e.target.value;document.getElementById('cdpList').innerHTML=spiCdList(q);}});
+function route(){
+  const h=location.hash.slice(1),on=h==='candidates';
+  document.body.classList.toggle('cd-view',on);CP.hidden=!on;
+  const key=h==='placements'||on?h:'home';
+  document.querySelectorAll('#navBar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
+  if(on)render();
+}
+window.addEventListener('hashchange',route);route();
+window.addEventListener('spi-remote',()=>{if(location.hash==='#candidates')render();});
+// shared store: used when the viewer can reach it; always falls back to this browser
+const dbp=(window.claude&&claude.use)?claude.use('db').catch(()=>null):Promise.resolve(null);
+const usp=(window.claude&&claude.use)?claude.use('user').catch(()=>null):Promise.resolve(null);
+dbp.then(db=>{if(!db)return;try{db.collection('applications').onSnapshot(s=>{rem={};s.docs.forEach(d=>{const v=d.data();((v&&v.apps)||[]).forEach(a=>{if(a&&a.id)rem[a.id]=a;});});window.dispatchEvent(new Event('spi-remote'));},()=>{});}catch(e){}});
+const _sa=submitApp;
+submitApp=function(){const n=apps.length;_sa();if(apps.length>n){Promise.all([dbp,usp]).then(r=>{const db=r[0],u=r[1];if(!db||!u)return;return u.id().then(id=>db.collection('applications').doc(String(id)).set({apps:JSON.parse(JSON.stringify(apps))}));}).catch(()=>{});}};
+})();
+
+renderAll();
+</script>
+</body>
+</html>
